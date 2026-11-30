@@ -20,7 +20,7 @@ class StoreBookingRequest extends FormRequest
             'team_name' => 'required|string|max:255',
             'whatsapp' => 'required|string|max:30',
             'is_student' => 'nullable|boolean',
-            'payment_proof' => 'required|image|mimes:jpeg,jpg,png|max:2048', // limited size & type for security/rate limiting
+            'payment_proof' => 'required|image|mimes:jpeg,jpg,png|max:5120', // max 5 MB and specific image formats
             'agree_terms' => 'required|accepted',
         ];
     }
@@ -34,7 +34,8 @@ class StoreBookingRequest extends FormRequest
             'whatsapp.required' => 'Nomor WhatsApp wajib diisi.',
             'payment_proof.required' => 'Bukti transfer wajib diunggah.',
             'payment_proof.image' => 'Bukti transfer harus berupa file gambar (JPG/PNG).',
-            'payment_proof.max' => 'Ukuran bukti transfer maksimal 2 MB.',
+            'payment_proof.mimes' => 'Format bukti transfer harus JPG, JPEG, atau PNG.',
+            'payment_proof.max' => 'Ukuran bukti transfer maksimal 5 MB.',
             'agree_terms.required' => 'Anda harus menyetujui ketentuan pembatalan.',
             'agree_terms.accepted' => 'Anda harus menyetujui ketentuan pembatalan.',
         ];
