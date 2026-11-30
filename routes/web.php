@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\AdminVerificationController;
 use App\Http\Controllers\Admin\AdminSlotController;
 use App\Http\Controllers\Admin\AdminReportController;
 use App\Http\Controllers\Owner\OwnerSettingController;
+use App\Http\Controllers\Api\BookingPollingController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -80,3 +81,10 @@ Route::get('/owner/pengaturan', [OwnerSettingController::class, 'index'])
 Route::post('/owner/pengaturan', [OwnerSettingController::class, 'update'])
     ->middleware(['auth', 'role:owner'])
     ->name('owner.settings.update');
+
+Route::get('/api/booking/pending-count', [BookingPollingController::class, 'pendingCount'])
+    ->middleware('auth')
+    ->name('api.booking.pending-count');
+
+Route::get('/api/booking/{code}/status', [BookingPollingController::class, 'checkStatus'])
+    ->name('api.booking.status');

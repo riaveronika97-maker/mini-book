@@ -114,7 +114,8 @@
   - `app/Services/PricingService.php`, `app/Services/SlotGeneratorService.php`, `app/Services/BookingService.php`, `app/Services/ReportService.php`, & `tests/Feature/ServicesTest.php`; implementasi service kelas bisnis utama (`PricingService`, `SlotGeneratorService`, `BookingService`, `ReportService`), lengkap dengan unit/feature test.
 - [x] o. Task 4.12 - FormRequest untuk semua input `[Sedang]` (Selesai)
   - `app/Http/Requests/StoreBookingRequest.php`, `app/Http/Requests/CancelBookingRequest.php`, `app/Http/Requests/RejectBookingRequest.php`, `app/Http/Requests/UpdateOwnerSettingsRequest.php`, serta pembaruan pada `BookingController`, `BookingCancellationController`, `AdminVerificationController`, & `OwnerSettingController`; implementasi FormRequest untuk validasi input terpusat dan aman.
-- [ ] Task 4.13 - Endpoint JSON polling status/pending count `[Mudah]`
+- [x] o. Task 4.13 - Endpoint JSON polling status/pending count `[Mudah]` (Selesai)
+  - `app/Http/Controllers/Api/BookingPollingController.php`, `routes/web.php`, & `tests/Feature/BookingPollingApiTest.php`; implementasi endpoint JSON polling untuk menghitung pesanan pending verifikasi admin serta pengecekan status booking berkala untuk pelanggan, lengkap dengan feature test.
 
 ## 5. Security (Input Sanitization, Rate Limiting, XSS Protection, CSRF)
 
