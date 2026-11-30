@@ -4,7 +4,7 @@
 **Referensi:** `agent/prd.md`, `agent/design.md`, `agent/task-instruction.md`  
 **Terakhir diperbarui:** 27 November 2026
 
-**Progress keseluruhan: 10%**
+**Progress keseluruhan: 12%**
 
 ## Keputusan yang sudah dikunci
 
@@ -44,7 +44,8 @@
 
 ## 2. Database & Migration
 
-- [ ] Task 2.1 - Migration kolom `role` dan `phone` pada `users` `[Mudah]`
+- [x] ✅ Task 2.1 - Migration kolom `role` dan `phone` pada `users` `[Mudah]` (Selesai)
+  - `database/migrations/2026_11_30_125548_add_role_and_phone_to_users_table.php`; menambahkan kolom `role` (default customer) dan `phone` ke tabel `users`.
 - [ ] Task 2.2 - Migration `tariff_categories` `[Mudah]`
 - [ ] Task 2.3 - Migration `slots` dengan unique `(date, start_time)` `[Sedang]`
 - [ ] Task 2.4 - Migration `bookings` `[Sedang]`
