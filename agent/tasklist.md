@@ -98,7 +98,8 @@
   - `app/Http/Controllers/BookingController.php`, `resources/views/booking/success.blade.php`, `resources/views/booking/lookup.blade.php`, & `routes/web.php`; implementasi method `lookup()` di `BookingController`, halaman lookup interaktif via kode booking atau nomor WhatsApp, serta penyempurnaan halaman sukses/detail booking.
 - [x] o. Task 4.4 - Logika pembatalan + denda 50% + refund `[Sulit]` (Selesai)
   - `app/Http/Controllers/BookingCancellationController.php`, `resources/views/booking/success.blade.php`, `routes/web.php`, & `tests/Feature/BookingCancellationTest.php`; implementasi controller pembatalan booking dengan aturan denda 50% untuk booking approved / gratis untuk pending, pelepasan slot kembali ke available, pencatatan histori & refund, serta feature test lengkap.
-- [ ] Task 4.5 - Dashboard admin harian `[Sedang]`
+- [x] o. Task 4.5 - Dashboard admin harian `[Sedang]` (Selesai)
+  - `app/Http/Controllers/Admin/AdminDashboardController.php`, `resources/views/admin/daily.blade.php`, `routes/web.php`, & `tests/Feature/AdminDailyDashboardTest.php`; implementasi controller dashboard harian admin, metrik pendapatan harian, tingkat okupansi slot, pendapatan per kategori waktu, daftar slot & pesanan, serta feature test lengkap.
 - [ ] Task 4.6 - Dashboard admin bulanan `[Sedang]`
 - [ ] Task 4.7 - Approve/reject verifikasi pembayaran `[Sedang]`
 - [ ] Task 4.8 - Pengelolaan slot maintenance oleh admin `[Sedang]`

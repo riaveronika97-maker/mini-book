@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\BookingCancellationController;
+use App\Http\Controllers\Admin\AdminDashboardController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -35,3 +36,7 @@ Route::post('/logout', [LoginController::class, 'logout'])
 Route::view('/admin/dashboard', 'admin.dashboard')
     ->middleware('auth')
     ->name('admin.dashboard');
+
+Route::get('/admin/dashboard/daily', [AdminDashboardController::class, 'daily'])
+    ->middleware('auth')
+    ->name('admin.dashboard.daily');
