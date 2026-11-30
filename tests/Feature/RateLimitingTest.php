@@ -34,6 +34,8 @@ class RateLimitingTest extends TestCase
             'status' => 'available',
         ]);
 
+        $file = UploadedFile::fake()->create('proof.jpg', 100);
+
         // Exceed 10 requests per minute limit
         for ($i = 0; $i < 11; $i++) {
             $response = $this->post(route('booking.store'), [
@@ -41,7 +43,7 @@ class RateLimitingTest extends TestCase
                 'customer_name' => 'Rate Limit Test',
                 'team_name' => 'Limit FC',
                 'whatsapp' => '08123456789',
-                'payment_proof' => UploadedFile::fake()->image('proof.jpg'),
+                'payment_proof' => $file,
                 'agree_terms' => 1,
             ]);
         }
