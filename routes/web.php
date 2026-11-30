@@ -5,6 +5,7 @@ use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\BookingCancellationController;
 use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\AdminVerificationController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -44,3 +45,15 @@ Route::get('/admin/dashboard/daily', [AdminDashboardController::class, 'daily'])
 Route::get('/admin/dashboard/monthly', [AdminDashboardController::class, 'monthly'])
     ->middleware('auth')
     ->name('admin.dashboard.monthly');
+
+Route::get('/admin/verifikasi', [AdminVerificationController::class, 'index'])
+    ->middleware('auth')
+    ->name('admin.verification.index');
+
+Route::post('/admin/verifikasi/{id}/approve', [AdminVerificationController::class, 'approve'])
+    ->middleware('auth')
+    ->name('admin.verification.approve');
+
+Route::post('/admin/verifikasi/{id}/reject', [AdminVerificationController::class, 'reject'])
+    ->middleware('auth')
+    ->name('admin.verification.reject');

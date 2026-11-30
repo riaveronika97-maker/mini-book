@@ -102,7 +102,8 @@
   - `app/Http/Controllers/Admin/AdminDashboardController.php`, `resources/views/admin/daily.blade.php`, `routes/web.php`, & `tests/Feature/AdminDailyDashboardTest.php`; implementasi controller dashboard harian admin, metrik pendapatan harian, tingkat okupansi slot, pendapatan per kategori waktu, daftar slot & pesanan, serta feature test lengkap.
 - [x] o. Task 4.6 - Dashboard admin bulanan `[Sedang]` (Selesai)
   - `app/Http/Controllers/Admin/AdminDashboardController.php`, `resources/views/admin/monthly.blade.php`, `routes/web.php`, & `tests/Feature/AdminMonthlyDashboardTest.php`; implementasi controller dashboard bulanan admin, metrik pendapatan bulanan, total jam tersewa, utilisasi lapangan, rincian pendapatan mingguan, serta feature test lengkap.
-- [ ] Task 4.7 - Approve/reject verifikasi pembayaran `[Sedang]`
+- [x] o. Task 4.7 - Approve/reject verifikasi pembayaran `[Sedang]` (Selesai)
+  - `app/Http/Controllers/Admin/AdminVerificationController.php`, `resources/views/admin/verification/index.blade.php`, `routes/web.php`, & `tests/Feature/AdminVerificationTest.php`; implementasi controller verifikasi pembayaran admin untuk menyetujui (Disetujui/Lunas) atau menolak (Ditolak dengan pengembalian slot ke available), halaman daftar verifikasi, serta feature test lengkap.
 - [ ] Task 4.8 - Pengelolaan slot maintenance oleh admin `[Sedang]`
 - [ ] Task 4.9 - Unduh laporan PDF `[Sedang]`
 - [ ] Task 4.10 - Pengaturan owner (tarif, rekening, denda, hold) `[Sedang]`
