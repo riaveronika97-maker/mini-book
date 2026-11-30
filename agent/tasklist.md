@@ -4,7 +4,7 @@
 **Referensi:** `agent/prd.md`, `agent/design.md`, `agent/task-instruction.md`  
 **Terakhir diperbarui:** 27 November 2026
 
-**Progress keseluruhan: 62%**
+**Progress keseluruhan: 65%**
 
 ## Keputusan yang sudah dikunci
 
@@ -83,7 +83,8 @@
   - `app/Models/BookingStatusHistory.php` & `tests/Feature/BookingStatusHistoryTest.php`; membuat model `BookingStatusHistory` dengan fillable, relasi `booking()` dan `user()`, lengkap dengan unit/feature test.
 - [x] ✅ Task 3.7 - Model `Setting` `[Mudah]` (Selesai)
   - `app/Models/Setting.php` & `tests/Feature/SettingTest.php`; membuat model `Setting` dengan fillable serta helper statis `getVal()` dan `setVal()`, lengkap dengan unit/feature test.
-- [ ] Task 3.8 - `BookingPolicy` dan otorisasi role `[Sedang]`
+- [x] ✅ Task 3.8 - `BookingPolicy` dan otorisasi role `[Sedang]` (Selesai)
+  - `app/Policies/BookingPolicy.php`, `app/Providers/AuthServiceProvider.php`, & `tests/Feature/BookingPolicyTest.php`; membuat `BookingPolicy` untuk mengatur otorisasi hak akses view dan delete booking berdasarkan role user (admin & owner), mendaftarkannya di `AuthServiceProvider`, serta membuat feature test terkait.
 - [ ] Task 3.9 - Generator kode booking acak `[Mudah]`
 
 ## 4. Backend Logic & API
