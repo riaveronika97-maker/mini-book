@@ -2,31 +2,21 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Slot;
 use App\Models\Booking;
 use App\Models\BookingSlot;
 use App\Models\BookingStatusHistory;
 use App\Models\Setting;
+use App\Http\Requests\CancelBookingRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Carbon\Carbon;
 
 class BookingCancellationController extends Controller
 {
     /**
-     * Cancel a booking with 50% penalty rule for approved bookings or free for pending.
+     * Cancel a booking with 50% penalty rule using FormRequest.
      */
-    public function cancel(Request $request, $code)
+    public function cancel(CancelBookingRequest $request, $code)
     {
-        $request->validate([
-            'cancellation_reason' => 'required|string|max:500',
-            'agree_penalty' => 'required|accepted',
-        ], [
-            'cancellation_reason.required' => 'Alasan pembatalan wajib diisi.',
-            'agree_penalty.required' => 'Anda harus menyetujui ketentuan denda pembatalan.',
-            'agree_penalty.accepted' => 'Anda harus menyetujui ketentuan denda pembatalan.',
-        ]);
-
         DB::beginTransaction();
         try {
             $booking = Booking::with('bookingSlots.slot')
@@ -49,27 +39,23 @@ class BookingCancellationController extends Controller
             $penaltyAmount = 0;
             $refundAmount = $totalAmount;
 
-            // Business rule: approved bookings incur 50% penalty and 50% refund note
             if ($oldStatus === 'Disetujui/Lunas') {
                 $penaltyPercentage = (float) Setting::getVal('cancellation_penalty_percentage', 50);
                 $penaltyAmount = $totalAmount * ($penaltyPercentage / 100);
                 $refundAmount = $totalAmount - $penaltyAmount;
             }
 
-            // Update booking status to Batal
             $booking->update([
                 'status' => 'Batal',
                 'admin_notes' => trim($booking->admin_notes . "\n[Dibatalkan Pemesan pada " . now()->format('d-m-Y H:i') . "] Alasan: " . $request->input('cancellation_reason') . " | Denda: Rp " . number_format($penaltyAmount, 0, ',', '.') . " | Refund: Rp " . number_format($refundAmount, 0, ',', '.')),
             ]);
 
-            // Release booked slots back to available status
             foreach ($booking->bookingSlots as $bs) {
                 if ($bs->slot) {
                     $bs->slot->update(['status' => 'available']);
                 }
             }
 
-            // Record status history
             BookingStatusHistory::create([
                 'booking_id' => $booking->id,
                 'user_id' => null,

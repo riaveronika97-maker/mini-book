@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use App\Models\BookingStatusHistory;
+use App\Http\Requests\RejectBookingRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -62,16 +63,10 @@ class AdminVerificationController extends Controller
     }
 
     /**
-     * Reject a pending booking payment and release slots.
+     * Reject a pending booking payment using RejectBookingRequest.
      */
-    public function reject(Request $request, $id)
+    public function reject(RejectBookingRequest $request, $id)
     {
-        $request->validate([
-            'admin_notes' => 'required|string|max:500',
-        ], [
-            'admin_notes.required' => 'Alasan penolakan wajib diisi.',
-        ]);
-
         DB::beginTransaction();
         try {
             $booking = Booking::with('bookingSlots.slot')->lockForUpdate()->findOrFail($id);
@@ -89,7 +84,6 @@ class AdminVerificationController extends Controller
                 'admin_notes' => trim($booking->admin_notes . "\n[Ditolak oleh " . (auth()->user()->name ?? 'Admin') . " pada " . now()->format('d-m-Y H:i') . "] Alasan: " . $reason),
             ]);
 
-            // Release booked slots back to available
             foreach ($booking->bookingSlots as $bs) {
                 if ($bs->slot) {
                     $bs->slot->update(['status' => 'available']);

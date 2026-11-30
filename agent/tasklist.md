@@ -112,7 +112,8 @@
   - `app/Http/Controllers/Owner/OwnerSettingController.php`, `resources/views/owner/settings/index.blade.php`, `routes/web.php`, & `tests/Feature/OwnerSettingTest.php`; implementasi controller pengaturan owner, halaman pengaturan tarif dinamis, rekening bank, persentase denda pembatalan, hold hours, otorisasi role owner, serta feature test lengkap.
 - [x] o. Task 4.11 - Service `PricingService`, `SlotGeneratorService`, `BookingService`, `ReportService` `[Sulit]` (Selesai)
   - `app/Services/PricingService.php`, `app/Services/SlotGeneratorService.php`, `app/Services/BookingService.php`, `app/Services/ReportService.php`, & `tests/Feature/ServicesTest.php`; implementasi service kelas bisnis utama (`PricingService`, `SlotGeneratorService`, `BookingService`, `ReportService`), lengkap dengan unit/feature test.
-- [ ] Task 4.12 - FormRequest untuk semua input `[Sedang]`
+- [x] o. Task 4.12 - FormRequest untuk semua input `[Sedang]` (Selesai)
+  - `app/Http/Requests/StoreBookingRequest.php`, `app/Http/Requests/CancelBookingRequest.php`, `app/Http/Requests/RejectBookingRequest.php`, `app/Http/Requests/UpdateOwnerSettingsRequest.php`, serta pembaruan pada `BookingController`, `BookingCancellationController`, `AdminVerificationController`, & `OwnerSettingController`; implementasi FormRequest untuk validasi input terpusat dan aman.
 - [ ] Task 4.13 - Endpoint JSON polling status/pending count `[Mudah]`
 
 ## 5. Security (Input Sanitization, Rate Limiting, XSS Protection, CSRF)
