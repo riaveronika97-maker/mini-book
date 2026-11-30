@@ -38,6 +38,12 @@
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
                         @endif
+                        @if(session('error'))
+                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                <i class="bi bi-exclamation-triangle-fill me-2" aria-hidden="true"></i> {{ session('error') }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        @endif
 
                         <div class="row mb-4">
                             <div class="col-sm-6">
@@ -77,6 +83,43 @@
                                 <a href="{{ asset('storage/' . $booking->payment_proof) }}" target="_blank" class="btn btn-outline-primary btn-sm">
                                     <i class="bi bi-file-earmark-image me-1" aria-hidden="true"></i> Lihat Bukti Transfer (Gambar)
                                 </a>
+                            </div>
+                        @endif
+
+                        @if(!in_array($booking->status, ['Batal', 'Ditolak']))
+                            <div class="card border-danger mb-4">
+                                <div class="card-body">
+                                    <h6 class="fw-bold text-danger mb-2"><i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i> Batalkan Pesanan</h6>
+                                    <p class="small text-muted mb-3">
+                                        @if($booking->status === 'Disetujui/Lunas')
+                                            Perhatian: Pesanan yang sudah disetujui/lunas akan dikenai <strong>denda pembatalan 50%</strong> dari total pembayaran, dan sisa 50% refund dicatat untuk pengembalian manual.
+                                        @else
+                                            Pembatalan pesanan yang masih menunggu verifikasi tidak dikenai denda.
+                                        @endif
+                                    </p>
+                                    <form action="{{ route('booking.cancel', ['code' => $booking->booking_code]) }}" method="POST">
+                                        @csrf
+                                        <div class="mb-3">
+                                            <label for="cancellation_reason" class="form-label small fw-bold">Alasan Pembatalan <span class="text-danger">*</span></label>
+                                            <textarea class="form-control @error('cancellation_reason') is-invalid @enderror" id="cancellation_reason" name="cancellation_reason" rows="2" required placeholder="Tuliskan alasan pembatalan pesanan...">{{ old('cancellation_reason') }}</textarea>
+                                            @error('cancellation_reason')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                        <div class="form-check mb-3">
+                                            <input class="form-check-input @error('agree_penalty') is-invalid @enderror" type="checkbox" value="1" id="agree_penalty" name="agree_penalty" required>
+                                            <label class="form-check-label small" for="agree_penalty">
+                                                Saya memahami dan menyetujui ketentuan pembatalan serta pemotongan denda (jika berlaku). <span class="text-danger">*</span>
+                                            </label>
+                                            @error('agree_penalty')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                        <button type="submit" class="btn btn-danger btn-sm fw-bold">
+                                            <i class="bi bi-x-circle me-1" aria-hidden="true"></i> Konfirmasi Batalkan Pesanan
+                                        </button>
+                                    </form>
+                                </div>
                             </div>
                         @endif
 

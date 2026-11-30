@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\BookingCancellationController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -21,6 +22,7 @@ Route::get('/booking/create', [BookingController::class, 'create'])->name('booki
 Route::post('/booking', [BookingController::class, 'store'])->name('booking.store');
 Route::get('/booking/success', [BookingController::class, 'success'])->name('booking.success');
 Route::get('/cek-booking', [BookingController::class, 'lookup'])->name('booking.lookup');
+Route::post('/booking/{code}/cancel', [BookingCancellationController::class, 'cancel'])->name('booking.cancel');
 
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [LoginController::class, 'login'])
