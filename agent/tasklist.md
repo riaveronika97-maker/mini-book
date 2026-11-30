@@ -4,7 +4,7 @@
 **Referensi:** `agent/prd.md`, `agent/design.md`, `agent/task-instruction.md`  
 **Terakhir diperbarui:** 27 November 2026
 
-**Progress keseluruhan: 12%**
+**Progress keseluruhan: 15%**
 
 ## Keputusan yang sudah dikunci
 
@@ -46,7 +46,8 @@
 
 - [x] ✅ Task 2.1 - Migration kolom `role` dan `phone` pada `users` `[Mudah]` (Selesai)
   - `database/migrations/2026_11_30_125548_add_role_and_phone_to_users_table.php`; menambahkan kolom `role` (default customer) dan `phone` ke tabel `users`.
-- [ ] Task 2.2 - Migration `tariff_categories` `[Mudah]`
+- [x] ✅ Task 2.2 - Migration `tariff_categories` `[Mudah]` (Selesai)
+  - `database/migrations/2026_11_30_130151_create_tariff_categories_table.php`; membuat tabel `tariff_categories` untuk menyimpan kategori tarif (siang, sore, malam) beserta rentang jam, tarif reguler, dan tarif pelajar.
 - [ ] Task 2.3 - Migration `slots` dengan unique `(date, start_time)` `[Sedang]`
 - [ ] Task 2.4 - Migration `bookings` `[Sedang]`
 - [ ] Task 2.5 - Migration `booking_slots` `[Sedang]`
