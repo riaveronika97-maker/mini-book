@@ -4,7 +4,7 @@
 **Referensi:** `agent/prd.md`, `agent/design.md`, `agent/task-instruction.md`  
 **Terakhir diperbarui:** 27 November 2026
 
-**Progress keseluruhan: 24%**
+**Progress keseluruhan: 27%**
 
 ## Keputusan yang sudah dikunci
 
@@ -54,7 +54,8 @@
   - `database/migrations/2026_11_30_131224_create_bookings_table.php`; membuat tabel `bookings` untuk mencatat data pemesan (nama, tim, WhatsApp, diskon pelajar), kode booking unik, total bayar, status transaksi, bukti transfer, dan batas waktu verifikasi (expires_at).
 - [x] ✅ Task 2.5 - Migration `booking_slots` `[Sedang]` (Selesai)
   - `database/migrations/2026_11_30_131753_create_booking_slots_table.php`; membuat tabel pivot `booking_slots` untuk menghubungkan pesanan dengan slot bermain, menyimpan snapshot harga saat booking, serta unique constraint `(booking_id, slot_id)`.
-- [ ] Task 2.6 - Migration `booking_status_histories` `[Mudah]`
+- [x] ✅ Task 2.6 - Migration `booking_status_histories` `[Mudah]` (Selesai)
+  - `database/migrations/2026_11_30_132406_create_booking_status_histories_table.php`; membuat tabel `booking_status_histories` untuk mencatat rekam jejak perubahan status booking (dari status awal ke status baru), user yang memproses, beserta catatan/alasan perubahan.
 - [ ] Task 2.7 - Migration `settings` `[Mudah]`
 - [ ] Task 2.8 - Seeder akun admin dan owner `[Mudah]`
 - [ ] Task 2.9 - Seeder tarif dan pengaturan awal `[Mudah]`
