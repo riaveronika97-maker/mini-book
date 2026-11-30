@@ -4,7 +4,7 @@
 **Referensi:** `agent/prd.md`, `agent/design.md`, `agent/task-instruction.md`  
 **Terakhir diperbarui:** 27 November 2026
 
-**Progress keseluruhan: 18%**
+**Progress keseluruhan: 21%**
 
 ## Keputusan yang sudah dikunci
 
@@ -50,7 +50,8 @@
   - `database/migrations/2026_11_30_130151_create_tariff_categories_table.php`; membuat tabel `tariff_categories` untuk menyimpan kategori tarif (siang, sore, malam) beserta rentang jam, tarif reguler, dan tarif pelajar.
 - [x] ✅ Task 2.3 - Migration `slots` dengan unique `(date, start_time)` `[Sedang]` (Selesai)
   - `database/migrations/2026_11_30_130619_create_slots_table.php`; membuat tabel `slots` dengan relasi ke `tariff_categories`, kolom status (`available`, `booked`, `maintenance`), dan unique constraint `(date, start_time)` untuk mencegah double booking.
-- [ ] Task 2.4 - Migration `bookings` `[Sedang]`
+- [x] ✅ Task 2.4 - Migration `bookings` `[Sedang]` (Selesai)
+  - `database/migrations/2026_11_30_131224_create_bookings_table.php`; membuat tabel `bookings` untuk mencatat data pemesan (nama, tim, WhatsApp, diskon pelajar), kode booking unik, total bayar, status transaksi, bukti transfer, dan batas waktu verifikasi (expires_at).
 - [ ] Task 2.5 - Migration `booking_slots` `[Sedang]`
 - [ ] Task 2.6 - Migration `booking_status_histories` `[Mudah]`
 - [ ] Task 2.7 - Migration `settings` `[Mudah]`
