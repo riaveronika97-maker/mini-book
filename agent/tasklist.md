@@ -4,7 +4,7 @@
 **Referensi:** `agent/prd.md`, `agent/design.md`, `agent/task-instruction.md`  
 **Terakhir diperbarui:** 27 November 2026
 
-**Progress keseluruhan: 53%**
+**Progress keseluruhan: 56%**
 
 ## Keputusan yang sudah dikunci
 
@@ -77,7 +77,8 @@
   - `app/Models/Slot.php` & `tests/Feature/SlotTest.php`; membuat model `Slot` dengan fillable, casting tanggal, relasi ke `TariffCategory` dan `Booking`, serta query scopes (`scopeAvailable` & `scopeForDate`), lengkap dengan unit/feature test.
 - [x] ✅ Task 3.4 - Model `Booking` + scope/status accessor `[Sedang]` (Selesai)
   - `app/Models/Booking.php` & `tests/Feature/BookingTest.php`; membuat model `Booking` dengan fillable, casting, relasi ke `BookingSlot`, `Slot`, dan `BookingStatusHistory`, query scopes (`scopeStatus`, `scopePending`, `scopeApproved`), serta accessor `is_expired`, lengkap dengan unit/feature test.
-- [ ] Task 3.5 - Model `BookingSlot` `[Mudah]`
+- [x] ✅ Task 3.5 - Model `BookingSlot` `[Mudah]` (Selesai)
+  - `app/Models/BookingSlot.php` & `tests/Feature/BookingSlotTest.php`; membuat model `BookingSlot` dengan fillable, casting desimal (`decimal:2`) untuk `price_snapshot`, serta relasi `booking()` dan `slot()`, lengkap dengan unit/feature test.
 - [ ] Task 3.6 - Model `BookingStatusHistory` `[Mudah]`
 - [ ] Task 3.7 - Model `Setting` `[Mudah]`
 - [ ] Task 3.8 - `BookingPolicy` dan otorisasi role `[Sedang]`
