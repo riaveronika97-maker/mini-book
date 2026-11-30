@@ -11,7 +11,10 @@
             <h1 class="mb-page-title">Dashboard Harian</h1>
             <p class="mb-page-subtitle">Ringkasan pendapatan, okupansi, dan slot lapangan tanggal {{ \Carbon\Carbon::parse($date)->translatedFormat('d F Y') }}.</p>
         </div>
-        <div>
+        <div class="d-flex gap-2 align-items-center flex-wrap">
+            <a href="{{ route('admin.reports.pdf', ['type' => 'daily', 'date' => $date]) }}" class="btn btn-outline-danger fw-bold">
+                <i class="bi bi-file-earmark-pdf me-1" aria-hidden="true"></i> Unduh PDF
+            </a>
             <form action="{{ route('admin.dashboard.daily') }}" method="GET" class="d-flex gap-2">
                 <input type="date" class="form-control" name="date" value="{{ $date }}">
                 <button type="submit" class="btn btn-success fw-bold">

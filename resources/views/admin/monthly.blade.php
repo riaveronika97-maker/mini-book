@@ -11,7 +11,10 @@
             <h1 class="mb-page-title">Dashboard Bulanan</h1>
             <p class="mb-page-subtitle">Analisis performa pendapatan dan utilisasi lapangan bulan {{ \Carbon\Carbon::parse($month)->translatedFormat('F Y') }}.</p>
         </div>
-        <div>
+        <div class="d-flex gap-2 align-items-center flex-wrap">
+            <a href="{{ route('admin.reports.pdf', ['type' => 'monthly', 'month' => $month]) }}" class="btn btn-outline-danger fw-bold">
+                <i class="bi bi-file-earmark-pdf me-1" aria-hidden="true"></i> Unduh PDF
+            </a>
             <form action="{{ route('admin.dashboard.monthly') }}" method="GET" class="d-flex gap-2">
                 <input type="month" class="form-control" name="month" value="{{ $month }}">
                 <button type="submit" class="btn btn-success fw-bold">

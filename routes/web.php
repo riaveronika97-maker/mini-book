@@ -7,6 +7,7 @@ use App\Http\Controllers\BookingCancellationController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminVerificationController;
 use App\Http\Controllers\Admin\AdminSlotController;
+use App\Http\Controllers\Admin\AdminReportController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -66,3 +67,7 @@ Route::get('/admin/slot', [AdminSlotController::class, 'index'])
 Route::post('/admin/slot/{id}', [AdminSlotController::class, 'updateStatus'])
     ->middleware('auth')
     ->name('admin.slots.update');
+
+Route::get('/admin/laporan/pdf', [AdminReportController::class, 'downloadPdf'])
+    ->middleware('auth')
+    ->name('admin.reports.pdf');

@@ -106,7 +106,8 @@
   - `app/Http/Controllers/Admin/AdminVerificationController.php`, `resources/views/admin/verification/index.blade.php`, `routes/web.php`, & `tests/Feature/AdminVerificationTest.php`; implementasi controller verifikasi pembayaran admin untuk menyetujui (Disetujui/Lunas) atau menolak (Ditolak dengan pengembalian slot ke available), halaman daftar verifikasi, serta feature test lengkap.
 - [x] o. Task 4.8 - Pengelolaan slot maintenance oleh admin `[Sedang]` (Selesai)
   - `app/Http/Controllers/Admin/AdminSlotController.php`, `resources/views/admin/slots/index.blade.php`, `routes/web.php`, & `tests/Feature/AdminSlotMaintenanceTest.php`; implementasi controller pengelolaan slot maintenance admin (buka/tutup slot per tanggal), halaman manajemen slot, serta feature test lengkap.
-- [ ] Task 4.9 - Unduh laporan PDF `[Sedang]`
+- [x] o. Task 4.9 - Unduh laporan PDF `[Sedang]` (Selesai)
+  - `app/Http/Controllers/Admin/AdminReportController.php`, `resources/views/admin/reports/pdf-daily.blade.php`, `resources/views/admin/reports/pdf-monthly.blade.php`, `resources/views/admin/daily.blade.php`, `resources/views/admin/monthly.blade.php`, `routes/web.php`, & `tests/Feature/AdminReportPdfTest.php`; implementasi controller laporan PDF dengan `barryvdh/laravel-dompdf`, template laporan PDF harian dan bulanan, tombol unduh di dashboard admin, serta feature test lengkap.
 - [ ] Task 4.10 - Pengaturan owner (tarif, rekening, denda, hold) `[Sedang]`
 - [ ] Task 4.11 - Service `PricingService`, `SlotGeneratorService`, `BookingService`, `ReportService` `[Sulit]`
 - [ ] Task 4.12 - FormRequest untuk semua input `[Sedang]`
