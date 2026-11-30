@@ -34,7 +34,6 @@ class BookingController extends Controller
 
         $slots = Slot::with('tariffCategory')->whereIn('id', $slotIds)->get();
 
-        // Ensure all slots are available
         foreach ($slots as $slot) {
             if ($slot->status !== 'available') {
                 return redirect()->route('schedule.index', ['date' => $slot->date])
@@ -42,7 +41,6 @@ class BookingController extends Controller
             }
         }
 
-        // Calculate pricing
         $regularTotal = 0;
         $studentTotal = 0;
         foreach ($slots as $slot) {
@@ -51,7 +49,6 @@ class BookingController extends Controller
             $studentTotal += $cat ? $cat->student_price : ($cat->regular_price ?? 0);
         }
 
-        // Bank account settings
         $bankName = Setting::getVal('bank_name', 'BCA');
         $bankAccount = Setting::getVal('bank_account', '1234567890');
         $bankHolder = Setting::getVal('bank_holder', 'Minisoccer Ngabang');
@@ -60,7 +57,7 @@ class BookingController extends Controller
     }
 
     /**
-     * Store a newly created booking with atomic lock and FormRequest validation.
+     * Store a newly created booking with atomic lock and private storage for payment proof.
      */
     public function store(StoreBookingRequest $request)
     {
@@ -69,7 +66,6 @@ class BookingController extends Controller
 
         DB::beginTransaction();
         try {
-            // Pessimistic locking to prevent double booking atomically
             $slots = Slot::with('tariffCategory')
                 ->whereIn('id', $slotIds)
                 ->lockForUpdate()
@@ -87,26 +83,24 @@ class BookingController extends Controller
                 }
             }
 
-            // Calculate total price
             $totalAmount = 0;
             foreach ($slots as $slot) {
                 $cat = $slot->tariffCategory;
                 $totalAmount += $isStudent ? ($cat->student_price ?? $cat->regular_price) : $cat->regular_price;
             }
 
-            // Upload payment proof
             $proofPath = null;
             if ($request->hasFile('payment_proof')) {
                 $file = $request->file('payment_proof');
                 $filename = 'proof_' . time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-                $proofPath = $file->storeAs('payment_proofs', $filename, 'public');
+                // Store securely in private disk
+                $proofPath = $file->storeAs('payment_proofs', $filename, 'private');
             }
 
             $bookingCode = BookingCodeService::generate();
             $holdHours = (int) Setting::getVal('hold_hours', 24);
             $expiresAt = Carbon::now()->addHours($holdHours);
 
-            // Create booking
             $booking = Booking::create([
                 'booking_code' => $bookingCode,
                 'customer_name' => $request->input('customer_name'),
@@ -119,7 +113,6 @@ class BookingController extends Controller
                 'expires_at' => $expiresAt,
             ]);
 
-            // Attach slots and update status to booked
             foreach ($slots as $slot) {
                 $priceSnapshot = $isStudent ? ($slot->tariffCategory->student_price ?? $slot->tariffCategory->regular_price) : $slot->tariffCategory->regular_price;
                 
@@ -132,10 +125,9 @@ class BookingController extends Controller
                 $slot->update(['status' => 'booked']);
             }
 
-            // Record status history
             BookingStatusHistory::create([
                 'booking_id' => $booking->id,
-                'user_id' => null, // guest booking
+                'user_id' => null,
                 'from_status' => null,
                 'to_status' => 'Menunggu Verifikasi',
                 'notes' => 'Pemesanan dibuat oleh tamu, menunggu verifikasi bukti transfer.',

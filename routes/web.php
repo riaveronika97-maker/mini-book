@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminVerificationController;
 use App\Http\Controllers\Admin\AdminSlotController;
 use App\Http\Controllers\Admin\AdminReportController;
+use App\Http\Controllers\Admin\AdminPaymentProofController;
 use App\Http\Controllers\Owner\OwnerSettingController;
 use App\Http\Controllers\Api\BookingPollingController;
 use Illuminate\Support\Facades\Route;
@@ -55,6 +56,7 @@ Route::middleware(['auth', 'role:admin,owner'])->group(function () {
     Route::get('/admin/slot', [AdminSlotController::class, 'index'])->name('admin.slots.index');
     Route::post('/admin/slot/{id}', [AdminSlotController::class, 'updateStatus'])->name('admin.slots.update');
     Route::get('/admin/laporan/pdf', [AdminReportController::class, 'downloadPdf'])->name('admin.reports.pdf');
+    Route::get('/admin/booking/{id}/proof', [AdminPaymentProofController::class, 'show'])->name('admin.booking.proof');
     Route::get('/api/booking/pending-count', [BookingPollingController::class, 'pendingCount'])->name('api.booking.pending-count');
 });
 
