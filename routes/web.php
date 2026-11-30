@@ -25,10 +25,16 @@ use Illuminate\Support\Facades\Route;
 Route::view('/', 'welcome')->name('home');
 Route::get('/jadwal', [ScheduleController::class, 'index'])->name('schedule.index');
 Route::get('/booking/create', [BookingController::class, 'create'])->name('booking.create');
-Route::post('/booking', [BookingController::class, 'store'])->name('booking.store');
+Route::post('/booking', [BookingController::class, 'store'])
+    ->middleware('throttle:10,1')
+    ->name('booking.store');
 Route::get('/booking/success', [BookingController::class, 'success'])->name('booking.success');
-Route::get('/cek-booking', [BookingController::class, 'lookup'])->name('booking.lookup');
-Route::post('/booking/{code}/cancel', [BookingCancellationController::class, 'cancel'])->name('booking.cancel');
+Route::get('/cek-booking', [BookingController::class, 'lookup'])
+    ->middleware('throttle:20,1')
+    ->name('booking.lookup');
+Route::post('/booking/{code}/cancel', [BookingCancellationController::class, 'cancel'])
+    ->middleware('throttle:10,1')
+    ->name('booking.cancel');
 
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [LoginController::class, 'login'])

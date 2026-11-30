@@ -123,7 +123,8 @@
   - `routes/web.php` & `tests/Feature/RoleMiddlewareRouteTest.php`; penerapan group middleware `role:admin,owner` dan `role:owner` di semua rute sensitif admin dan owner, serta pengujian otorisasi akses role.
 - [x] o. Task 5.2 - Audit CSRF, escaping XSS, dan validasi input `[Sedang]` (Selesai)
   - `tests/Feature/SecurityAuditTest.php`; audit keamanan token CSRF pada form autentikasi/transaksi serta verifikasi escaping output untuk pencegahan kerentanan XSS, lengkap dengan feature test.
-- [ ] Task 5.3 - Rate limiting login, booking, lookup, upload `[Sedang]`
+- [x] o. Task 5.3 - Rate limiting login, booking, lookup, upload `[Sedang]` (Selesai)
+  - `routes/web.php`, `app/Http/Requests/StoreBookingRequest.php`, & `tests/Feature/RateLimitingTest.php`; penerapan pembatasan rate limiting (`throttle`) pada endpoint login, booking, lookup, pembatalan, serta pembatasan ukuran file upload, lengkap dengan feature test.
 - [ ] Task 5.4 - Simpan bukti transfer private + route akses berizin `[Sulit]`
 - [ ] Task 5.5 - Validasi upload JPG/PNG maks. 5 MB + nama file acak `[Sedang]`
 - [ ] Task 5.6 - Security headers middleware `[Mudah]`
