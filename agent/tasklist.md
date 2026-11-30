@@ -100,7 +100,8 @@
   - `app/Http/Controllers/BookingCancellationController.php`, `resources/views/booking/success.blade.php`, `routes/web.php`, & `tests/Feature/BookingCancellationTest.php`; implementasi controller pembatalan booking dengan aturan denda 50% untuk booking approved / gratis untuk pending, pelepasan slot kembali ke available, pencatatan histori & refund, serta feature test lengkap.
 - [x] o. Task 4.5 - Dashboard admin harian `[Sedang]` (Selesai)
   - `app/Http/Controllers/Admin/AdminDashboardController.php`, `resources/views/admin/daily.blade.php`, `routes/web.php`, & `tests/Feature/AdminDailyDashboardTest.php`; implementasi controller dashboard harian admin, metrik pendapatan harian, tingkat okupansi slot, pendapatan per kategori waktu, daftar slot & pesanan, serta feature test lengkap.
-- [ ] Task 4.6 - Dashboard admin bulanan `[Sedang]`
+- [x] o. Task 4.6 - Dashboard admin bulanan `[Sedang]` (Selesai)
+  - `app/Http/Controllers/Admin/AdminDashboardController.php`, `resources/views/admin/monthly.blade.php`, `routes/web.php`, & `tests/Feature/AdminMonthlyDashboardTest.php`; implementasi controller dashboard bulanan admin, metrik pendapatan bulanan, total jam tersewa, utilisasi lapangan, rincian pendapatan mingguan, serta feature test lengkap.
 - [ ] Task 4.7 - Approve/reject verifikasi pembayaran `[Sedang]`
 - [ ] Task 4.8 - Pengelolaan slot maintenance oleh admin `[Sedang]`
 - [ ] Task 4.9 - Unduh laporan PDF `[Sedang]`

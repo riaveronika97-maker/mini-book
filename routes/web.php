@@ -40,3 +40,7 @@ Route::view('/admin/dashboard', 'admin.dashboard')
 Route::get('/admin/dashboard/daily', [AdminDashboardController::class, 'daily'])
     ->middleware('auth')
     ->name('admin.dashboard.daily');
+
+Route::get('/admin/dashboard/monthly', [AdminDashboardController::class, 'monthly'])
+    ->middleware('auth')
+    ->name('admin.dashboard.monthly');
