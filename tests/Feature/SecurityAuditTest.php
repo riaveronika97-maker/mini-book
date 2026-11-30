@@ -21,6 +21,6 @@ class SecurityAuditTest extends TestCase
         $response = $this->get(route('booking.lookup', ['keyword' => '<script>alert("xss")</script>']));
         $response->assertStatus(200);
         $response->assertDontSee('<script>alert("xss")</script>', false);
-        $response->assertSee('&amp;quot;xss&amp;quot;');
+        $response->assertSee('&lt;script&gt;');
     }
 }
