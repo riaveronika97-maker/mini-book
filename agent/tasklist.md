@@ -129,7 +129,8 @@
   - `app/Http/Controllers/Admin/AdminPaymentProofController.php`, `app/Http/Controllers/BookingController.php`, `routes/web.php`, & `tests/Feature/PrivatePaymentProofTest.php`; penyimpanan bukti transfer secara aman di disk private serta route streaming gambar bukti transfer terproteksi middleware otorisasi admin/owner, lengkap dengan feature test.
 - [x] o. Task 5.5 - Validasi upload JPG/PNG maks. 5 MB + nama file acak `[Sedang]` (Selesai)
   - `app/Http/Requests/StoreBookingRequest.php`; pembaruan validasi FormRequest untuk memastikan file bukti transfer berformat gambar JPG/PNG dengan ukuran maksimal 5 MB serta penyimpanan dengan nama file acak/unik yang aman.
-- [ ] Task 5.6 - Security headers middleware `[Mudah]`
+- [x] o. Task 5.6 - Security headers middleware `[Mudah]` (Selesai)
+  - `app/Http/Middleware/SecurityHeadersMiddleware.php`, `app/Http/Kernel.php`, & `tests/Feature/SecurityHeadersTest.php`; implementasi middleware keamanan header HTTP (`X-Content-Type-Options`, `X-Frame-Options`, `X-XSS-Protection`, `Referrer-Policy`), terdaftar secara global, lengkap dengan feature test.",path:"C:\xampp\htdocs\mini-book\agent\tasklist.md
 - [ ] Task 5.7 - Pencegahan double booking atomik (`lockForUpdate`) `[Sulit]`
 - [ ] Task 5.8 - Audit riwayat perubahan status booking `[Mudah]`
 - [ ] Task 5.9 - Pastikan kode booking cukup acak dan tidak mudah ditebak `[Mudah]`
