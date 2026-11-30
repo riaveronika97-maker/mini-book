@@ -4,7 +4,7 @@
 **Referensi:** `agent/prd.md`, `agent/design.md`, `agent/task-instruction.md`  
 **Terakhir diperbarui:** 27 November 2026
 
-**Progress keseluruhan: 39%**
+**Progress keseluruhan: 42%**
 
 ## Keputusan yang sudah dikunci
 
@@ -68,7 +68,8 @@
 
 ## 3. Models & Relationships
 
-- [ ] Task 3.1 - Model `User` + helper role `[Mudah]`
+- [x] ✅ Task 3.1 - Model `User` + helper role `[Mudah]` (Selesai)
+  - `app/Models/User.php` & `tests/Feature/UserRoleTest.php`; menambahkan kolom `role` & `phone` ke `$fillable` serta method helper `isAdmin()`, `isOwner()`, dan `isCustomer()`, lengkap dengan unit/feature test.
 - [ ] Task 3.2 - Model `TariffCategory` `[Mudah]`
 - [ ] Task 3.3 - Model `Slot` + scope ketersediaan `[Sedang]`
 - [ ] Task 3.4 - Model `Booking` + scope/status accessor `[Sedang]`
