@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminVerificationController;
 use App\Http\Controllers\Admin\AdminSlotController;
 use App\Http\Controllers\Admin\AdminReportController;
+use App\Http\Controllers\Owner\OwnerSettingController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -71,3 +72,11 @@ Route::post('/admin/slot/{id}', [AdminSlotController::class, 'updateStatus'])
 Route::get('/admin/laporan/pdf', [AdminReportController::class, 'downloadPdf'])
     ->middleware('auth')
     ->name('admin.reports.pdf');
+
+Route::get('/owner/pengaturan', [OwnerSettingController::class, 'index'])
+    ->middleware(['auth', 'role:owner'])
+    ->name('owner.settings.index');
+
+Route::post('/owner/pengaturan', [OwnerSettingController::class, 'update'])
+    ->middleware(['auth', 'role:owner'])
+    ->name('owner.settings.update');
