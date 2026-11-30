@@ -6,6 +6,7 @@ use App\Http\Controllers\BookingController;
 use App\Http\Controllers\BookingCancellationController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminVerificationController;
+use App\Http\Controllers\Admin\AdminSlotController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -57,3 +58,11 @@ Route::post('/admin/verifikasi/{id}/approve', [AdminVerificationController::clas
 Route::post('/admin/verifikasi/{id}/reject', [AdminVerificationController::class, 'reject'])
     ->middleware('auth')
     ->name('admin.verification.reject');
+
+Route::get('/admin/slot', [AdminSlotController::class, 'index'])
+    ->middleware('auth')
+    ->name('admin.slots.index');
+
+Route::post('/admin/slot/{id}', [AdminSlotController::class, 'updateStatus'])
+    ->middleware('auth')
+    ->name('admin.slots.update');
