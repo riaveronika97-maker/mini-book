@@ -110,7 +110,8 @@
   - `app/Http/Controllers/Admin/AdminReportController.php`, `resources/views/admin/reports/pdf-daily.blade.php`, `resources/views/admin/reports/pdf-monthly.blade.php`, `resources/views/admin/daily.blade.php`, `resources/views/admin/monthly.blade.php`, `routes/web.php`, & `tests/Feature/AdminReportPdfTest.php`; implementasi controller laporan PDF dengan `barryvdh/laravel-dompdf`, template laporan PDF harian dan bulanan, tombol unduh di dashboard admin, serta feature test lengkap.
 - [x] o. Task 4.10 - Pengaturan owner (tarif, rekening, denda, hold) `[Sedang]` (Selesai)
   - `app/Http/Controllers/Owner/OwnerSettingController.php`, `resources/views/owner/settings/index.blade.php`, `routes/web.php`, & `tests/Feature/OwnerSettingTest.php`; implementasi controller pengaturan owner, halaman pengaturan tarif dinamis, rekening bank, persentase denda pembatalan, hold hours, otorisasi role owner, serta feature test lengkap.
-- [ ] Task 4.11 - Service `PricingService`, `SlotGeneratorService`, `BookingService`, `ReportService` `[Sulit]`
+- [x] o. Task 4.11 - Service `PricingService`, `SlotGeneratorService`, `BookingService`, `ReportService` `[Sulit]` (Selesai)
+  - `app/Services/PricingService.php`, `app/Services/SlotGeneratorService.php`, `app/Services/BookingService.php`, `app/Services/ReportService.php`, & `tests/Feature/ServicesTest.php`; implementasi service kelas bisnis utama (`PricingService`, `SlotGeneratorService`, `BookingService`, `ReportService`), lengkap dengan unit/feature test.
 - [ ] Task 4.12 - FormRequest untuk semua input `[Sedang]`
 - [ ] Task 4.13 - Endpoint JSON polling status/pending count `[Mudah]`
 
