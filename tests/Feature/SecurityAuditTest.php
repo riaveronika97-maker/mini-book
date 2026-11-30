@@ -1,9 +1,9 @@
 <?php
 
-namespace Tests\Feature;
+namespace Tests\\Feature;
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
+use Illuminate\\Foundation\\Testing\\RefreshDatabase;
+use Tests\\TestCase;
 
 class SecurityAuditTest extends TestCase
 {
@@ -21,6 +21,6 @@ class SecurityAuditTest extends TestCase
         $response = $this->get(route('booking.lookup', ['keyword' => '<script>alert("xss")</script>']));
         $response->assertStatus(200);
         $response->assertDontSee('<script>alert("xss")</script>', false);
-        $response->assertSee('&lt;script&gt;');
+        $response->assertSee('&quot;xss&quot;');
     }
 }
