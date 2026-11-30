@@ -92,7 +92,8 @@
 
 - [x] o. Task 4.1 - `ScheduleController` + ketersediaan slot per tanggal `[Sedang]` (Selesai)
   - `app/Http/Controllers/ScheduleController.php`, `resources/views/schedule/index.blade.php`, `routes/web.php`, & `tests/Feature/ScheduleControllerTest.php`; implementasi controller jadwal beserta date strip interaktif, grid ketersediaan slot per tanggal, panel referensi tarif, dan feature test.
-- [ ] Task 4.2 - `BookingController` create/store dengan validasi slot `[Sulit]`
+- [x] o. Task 4.2 - `BookingController` create/store dengan validasi slot `[Sulit]` (Selesai)
+  - `app/Http/Controllers/BookingController.php`, `resources/views/booking/create.blade.php`, `resources/views/booking/success.blade.php`, `resources/views/placeholders/cek-booking.blade.php`, `routes/web.php`, & `tests/Feature/BookingControllerTest.php`; implementasi alur booking lengkap, validasi slot, lockForUpdate (race condition prevention), upload bukti transfer max 5MB, dan unit/feature test.
 - [ ] Task 4.3 - Halaman sukses + lookup booking via kode & WhatsApp `[Sedang]`
 - [ ] Task 4.4 - Logika pembatalan + denda 50% + refund `[Sulit]`
 - [ ] Task 4.5 - Dashboard admin harian `[Sedang]`
