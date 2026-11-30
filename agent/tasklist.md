@@ -90,7 +90,8 @@
 
 ## 4. Backend Logic & API
 
-- [ ] Task 4.1 - `ScheduleController` + ketersediaan slot per tanggal `[Sedang]`
+- [x] o. Task 4.1 - `ScheduleController` + ketersediaan slot per tanggal `[Sedang]` (Selesai)
+  - `app/Http/Controllers/ScheduleController.php`, `resources/views/schedule/index.blade.php`, `routes/web.php`, & `tests/Feature/ScheduleControllerTest.php`; implementasi controller jadwal beserta date strip interaktif, grid ketersediaan slot per tanggal, panel referensi tarif, dan feature test.
 - [ ] Task 4.2 - `BookingController` create/store dengan validasi slot `[Sulit]`
 - [ ] Task 4.3 - Halaman sukses + lookup booking via kode & WhatsApp `[Sedang]`
 - [ ] Task 4.4 - Logika pembatalan + denda 50% + refund `[Sulit]`

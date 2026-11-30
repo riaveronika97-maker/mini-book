@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\ScheduleController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -14,7 +15,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::view('/', 'welcome')->name('home');
-Route::view('/jadwal', 'placeholders.jadwal')->name('schedule.index');
+Route::get('/jadwal', [ScheduleController::class, 'index'])->name('schedule.index');
 Route::view('/cek-booking', 'placeholders.cek-booking')->name('booking.lookup');
 
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
