@@ -39,7 +39,7 @@ class BookingControllerTest extends TestCase
 
     public function test_booking_store_creates_booking_and_updates_slot_status()
     {
-        Storage::fake('public');
+        Storage::fake('private');
 
         $tariff = TariffCategory::create([
             'name' => 'Siang',
@@ -79,6 +79,6 @@ class BookingControllerTest extends TestCase
         ]);
 
         $this->assertEquals('booked', $slot->fresh()->status);
-        Storage::disk('public')->assertExists($booking->payment_proof);
+        Storage::disk('private')->assertExists($booking->payment_proof);
     }
 }
