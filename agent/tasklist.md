@@ -4,7 +4,7 @@
 **Referensi:** `agent/prd.md`, `agent/design.md`, `agent/task-instruction.md`  
 **Terakhir diperbarui:** 27 November 2026
 
-**Progress keseluruhan: 42%**
+**Progress keseluruhan: 44%**
 
 ## Keputusan yang sudah dikunci
 
@@ -64,7 +64,8 @@
   - `database/seeders/TariffAndSettingSeeder.php` & `database/seeders/DatabaseSeeder.php`; memasukkan data kategori tarif (Siang, Sore, Malam) beserta harga reguler & pelajar, serta pengaturan awal aplikasi (rekening bank, denda pembatalan 50%, hold 24 jam).
 - [x] ✅ Task 2.10 - Seeder slot 60 hari ke depan `[Sedang]` (Selesai)
   - `database/seeders/SlotSeeder.php` & `database/seeders/DatabaseSeeder.php`; menghasilkan slot operasional (15 slot/hari jam 08:00-23:00) untuk 60 hari ke depan secara otomatis beserta pemetaan kategori tarifnya.
-- [ ] Task 2.11 - Seeder data demo booking untuk QA laporan (opsional) `[Sedang]`
+- [x] ✅ Task 2.11 - Seeder data demo booking untuk QA laporan (opsional) `[Sedang]` (Selesai)
+  - `database/seeders/BookingDemoSeeder.php` & `database/seeders/DatabaseSeeder.php`; menghasilkan data demo pemesanan dengan variasi status transaksi, relasi pivot `booking_slots`, dan rekam jejak `booking_status_histories` untuk pengujian laporan & dashboard.
 
 ## 3. Models & Relationships
 

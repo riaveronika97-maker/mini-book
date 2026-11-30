@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             TariffAndSettingSeeder::class,
             SlotSeeder::class,
+            BookingDemoSeeder::class,
         ]);
     }
 }
