@@ -178,14 +178,33 @@ class BookingController extends Controller
     public function success(Request $request)
     {
         $code = $request->input('code');
-        $booking = Booking::with(['bookingSlots.slot.tariffCategory', 'statusHistories'])
-            ->where('booking_code', $code)
-            ->first();
+        $booking = null;
 
-        if (!$booking) {
-            return redirect()->route('home')->with('error', 'Data pemesanan tidak ditemukan.');
+        if ($code) {
+            $booking = Booking::with(['bookingSlots.slot.tariffCategory', 'statusHistories'])
+                ->where('booking_code', $code)
+                ->first();
         }
 
-        return view('booking.success', compact('booking'));
+        return view('booking.success', compact('booking', 'code'));
+    }
+
+    /**
+     * Lookup booking by code or WhatsApp number.
+     */
+    public function lookup(Request $request)
+    {
+        $keyword = trim($request->input('keyword', ''));
+        $bookings = collect();
+
+        if (!empty($keyword)) {
+            $bookings = Booking::with(['bookingSlots.slot.tariffCategory', 'statusHistories'])
+                ->where('booking_code', 'LIKE', "%{$keyword}%")
+                ->orWhere('whatsapp', 'LIKE', "%{$keyword}%")
+                ->orderBy('created_at', 'desc')
+                ->get();
+        }
+
+        return view('booking.lookup', compact('bookings', 'keyword'));
     }
 }

@@ -5,43 +5,92 @@
 @section('content')
     <div class="row justify-content-center">
         <div class="col-lg-8">
-            <div class="card mb-card text-center py-4">
-                <div class="card-body">
-                    <div class="mb-3 text-success">
-                        <i class="bi bi-check-circle-fill display-1" aria-hidden="true"></i>
-                    </div>
-                    <h1 class="h3 fw-bold mb-2">Pemesanan Berhasil Dikirim!</h1>
-                    <p class="text-muted mb-4">Terima kasih telah melakukan pemesanan lapangan di Minisoccer Ngabang.</p>
-
-                    <div class="card bg-light border-0 p-3 mb-4 mx-auto text-start" style="max-width: 450px;">
-                        <div class="d-flex justify-content-between mb-2">
-                            <span class="text-muted">Kode Booking:</span>
-                            <span class="fw-bold text-success fs-5">{{ $booking->booking_code }}</span>
-                        </div>
-                        <div class="d-flex justify-content-between mb-2">
-                            <span class="text-muted">Nama Pemesan:</span>
-                            <span class="fw-bold">{{ $booking->customer_name }} ({{ $booking->team_name }})</span>
-                        </div>
-                        <div class="d-flex justify-content-between mb-2">
-                            <span class="text-muted">Status:</span>
-                            <span class="badge bg-warning text-dark">{{ $booking->status }}</span>
-                        </div>
-                        <div class="d-flex justify-content-between">
-                            <span class="text-muted">Total Pembayaran:</span>
-                            <span class="fw-bold">Rp {{ number_format($booking->total_amount, 0, ',', '.') }}</span>
-                        </div>
-                    </div>
-
-                    <div class="d-flex justify-content-center gap-3">
-                        <a href="{{ route('schedule.index') }}" class="btn btn-outline-primary">
-                            <i class="bi bi-calendar3 me-1" aria-hidden="true"></i> Lihat Jadwal Lain
-                        </a>
+            @if(!$booking)
+                <div class="card mb-card text-center py-5">
+                    <div class="card-body">
+                        <i class="bi bi-exclamation-circle fs-1 text-warning mb-3 d-block" aria-hidden="true"></i>
+                        <h2 class="h4 fw-bold mb-2">Data Pemesanan Tidak Ditemukan</h2>
+                        <p class="text-muted mb-4">Kode booking "{{ $code ?? '' }}" tidak ditemukan dalam sistem.</p>
                         <a href="{{ route('booking.lookup') }}" class="btn btn-success">
                             <i class="bi bi-search me-1" aria-hidden="true"></i> Cek Status Booking
                         </a>
                     </div>
                 </div>
-            </div>
+            @else
+                <div class="card mb-card shadow-sm">
+                    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="badge bg-success mb-1">Pesanan Dibuat</span>
+                            <h1 class="h4 fw-bold mb-0">Detail Pesanan {{ $booking->booking_code }}</h1>
+                        </div>
+                        <span class="badge 
+                            @if($booking->status === 'Menunggu Verifikasi') bg-warning text-dark 
+                            @elseif($booking->status === 'Disetujui/Lunas') bg-success 
+                            @elseif($booking->status === 'Batal') bg-danger 
+                            @else bg-secondary @endif fs-6">
+                            {{ $booking->status }}
+                        </span>
+                    </div>
+                    <div class="card-body p-4">
+                        @if(session('success'))
+                            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                <i class="bi bi-check-circle-fill me-2" aria-hidden="true"></i> {{ session('success') }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        @endif
+
+                        <div class="row mb-4">
+                            <div class="col-sm-6">
+                                <p class="text-muted small mb-1">Nama Pemesan / Tim:</p>
+                                <p class="fw-bold fs-5 mb-3">{{ $booking->customer_name }} ({{ $booking->team_name }})</p>
+                                <p class="text-muted small mb-1">Nomor WhatsApp:</p>
+                                <p class="fw-bold mb-0">{{ $booking->whatsapp }}</p>
+                            </div>
+                            <div class="col-sm-6 text-sm-end">
+                                <p class="text-muted small mb-1">Total Pembayaran:</p>
+                                <p class="fw-bold text-success fs-4 mb-2">Rp {{ number_format($booking->total_amount, 0, ',', '.') }}</p>
+                                <p class="text-muted small mb-1">Batas Waktu Verifikasi:</p>
+                                <p class="fw-bold mb-0 text-danger">{{ $booking->expires_at ? $booking->expires_at->format('d M Y H:i') : '-' }}</p>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <h5 class="fw-bold mb-3"><i class="bi bi-calendar-check me-2 text-success" aria-hidden="true"></i> Slot Lapangan Dipesan</h5>
+                        <ul class="list-group list-group-flush mb-4">
+                            @foreach($booking->bookingSlots as $bs)
+                                <li class="list-group-item px-0 py-3 d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <div class="fw-bold">{{ \Carbon\Carbon::parse($bs->slot->date)->translatedFormat('d F Y') }}</div>
+                                        <div class="small text-muted">{{ substr($bs->slot->start_time, 0, 5) }} - {{ substr($bs->slot->end_time, 0, 5) }} ({{ $bs->slot->tariffCategory->name ?? 'Reguler' }})</div>
+                                    </div>
+                                    <div class="fw-bold text-success">
+                                        Rp {{ number_format($bs->price_snapshot, 0, ',', '.') }}
+                                    </div>
+                                </li>
+                            @endforeach
+                        </ul>
+
+                        @if($booking->payment_proof)
+                            <div class="mb-4">
+                                <h6 class="fw-bold mb-2">Bukti Transfer:</h6>
+                                <a href="{{ asset('storage/' . $booking->payment_proof) }}" target="_blank" class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-file-earmark-image me-1" aria-hidden="true"></i> Lihat Bukti Transfer (Gambar)
+                                </a>
+                            </div>
+                        @endif
+
+                        <div class="d-flex justify-content-between gap-3 pt-3 border-top">
+                            <a href="{{ route('schedule.index') }}" class="btn btn-outline-primary">
+                                <i class="bi bi-calendar3 me-1" aria-hidden="true"></i> Jadwal Lapangan
+                            </a>
+                            <a href="{{ route('booking.lookup') }}" class="btn btn-success">
+                                <i class="bi bi-search me-1" aria-hidden="true"></i> Cek Status Booking Lain
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            @endif
         </div>
     </div>
 @endsection

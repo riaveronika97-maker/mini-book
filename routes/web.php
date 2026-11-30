@@ -20,7 +20,7 @@ Route::get('/jadwal', [ScheduleController::class, 'index'])->name('schedule.inde
 Route::get('/booking/create', [BookingController::class, 'create'])->name('booking.create');
 Route::post('/booking', [BookingController::class, 'store'])->name('booking.store');
 Route::get('/booking/success', [BookingController::class, 'success'])->name('booking.success');
-Route::view('/cek-booking', 'placeholders.cek-booking')->name('booking.lookup');
+Route::get('/cek-booking', [BookingController::class, 'lookup'])->name('booking.lookup');
 
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [LoginController::class, 'login'])
