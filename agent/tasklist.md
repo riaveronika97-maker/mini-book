@@ -4,7 +4,7 @@
 **Referensi:** `agent/prd.md`, `agent/design.md`, `agent/task-instruction.md`  
 **Terakhir diperbarui:** 27 November 2026
 
-**Progress keseluruhan: 33%**
+**Progress keseluruhan: 36%**
 
 ## Keputusan yang sudah dikunci
 
@@ -60,7 +60,8 @@
   - `database/migrations/2026_11_30_132835_create_settings_table.php`; membuat tabel `settings` dengan key unik untuk menyimpan pengaturan aplikasi dinamis seperti rekening bank, persentase denda pembatalan, dan batas waktu hold pending.
 - [x] ✅ Task 2.8 - Seeder akun admin dan owner `[Mudah]` (Selesai)
   - `database/seeders/UserSeeder.php` & `database/seeders/DatabaseSeeder.php`; membuat seeder akun demo untuk `owner@minibook.test` dan `admin@minibook.test` dengan password terenkripsi serta role masing-masing.
-- [ ] Task 2.9 - Seeder tarif dan pengaturan awal `[Mudah]`
+- [x] ✅ Task 2.9 - Seeder tarif dan pengaturan awal `[Mudah]` (Selesai)
+  - `database/seeders/TariffAndSettingSeeder.php` & `database/seeders/DatabaseSeeder.php`; memasukkan data kategori tarif (Siang, Sore, Malam) beserta harga reguler & pelajar, serta pengaturan awal aplikasi (rekening bank, denda pembatalan 50%, hold 24 jam).
 - [ ] Task 2.10 - Seeder slot 60 hari ke depan `[Sedang]`
 - [ ] Task 2.11 - Seeder data demo booking untuk QA laporan (opsional) `[Sedang]`
 
