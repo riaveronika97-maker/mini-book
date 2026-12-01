@@ -138,7 +138,8 @@
 
 ## 6. Frontend & Blade Views (Ikuti design.md)
 
-- [ ] Task 6.1 - Finalisasi layout customer + sidebar/offcanvas admin `[Sedang]`
+- [x] ✅ Task 6.1 - Finalisasi layout customer + sidebar/offcanvas admin `[Sedang]` (Selesai)
+  - `resources/views/layouts/app.blade.php`, `resources/views/layouts/dashboard.blade.php`, `resources/views/partials/sidebar.blade.php`, `resources/views/partials/customer-sidebar.blade.php`; finalisasi layout customer, sidebar, offcanvas admin, navigasi responsif, dan identitas visual sesuai `agent/design.md`.
 - [ ] Task 6.2 - Halaman jadwal + date strip + slot grid + price panel `[Sulit]`
 - [ ] Task 6.3 - Halaman form booking + ringkasan pembayaran `[Sulit]`
 - [ ] Task 6.4 - Halaman sukses booking + share `[Sedang]`
