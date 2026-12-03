@@ -140,17 +140,28 @@
 
 - [x] ✅ Task 6.1 - Finalisasi layout customer + sidebar/offcanvas admin `[Sedang]` (Selesai)
   - `resources/views/layouts/app.blade.php`, `resources/views/layouts/dashboard.blade.php`, `resources/views/partials/sidebar.blade.php`, `resources/views/partials/customer-sidebar.blade.php`; finalisasi layout customer, sidebar, offcanvas admin, navigasi responsif, dan identitas visual sesuai `agent/design.md`.
-- [ ] Task 6.2 - Halaman jadwal + date strip + slot grid + price panel `[Sulit]`
-- [ ] Task 6.3 - Halaman form booking + ringkasan pembayaran `[Sulit]`
-- [ ] Task 6.4 - Halaman sukses booking + share `[Sedang]`
-- [ ] Task 6.5 - Halaman riwayat/cek booking + filter/pencarian `[Sulit]`
-- [ ] Task 6.6 - Halaman dashboard harian admin `[Sulit]`
-- [ ] Task 6.7 - Halaman dashboard bulanan admin `[Sulit]`
-- [ ] Task 6.8 - Halaman verifikasi pembayaran `[Sedang]`
-- [ ] Task 6.9 - Halaman kelola slot maintenance `[Sedang]`
-- [ ] Task 6.10 - Halaman pengaturan owner `[Sedang]`
-- [ ] Task 6.11 - Finalisasi halaman login/error `[Mudah]`
-- [ ] Task 6.12 - Responsive, aksesibilitas, status teks/ikon `[Sedang]`
+- [x] ✅ Task 6.2 - Halaman jadwal + date strip + slot grid + price panel `[Sulit]` (Selesai)
+  - `resources/views/schedule/index.blade.php`; date strip interaktif, grid slot waktu per tanggal dengan indikator status (Tersedia, Terisi, Maintenance), dan panel referensi tarif kategori.
+- [x] ✅ Task 6.3 - Halaman form booking + ringkasan pembayaran `[Sulit]` (Selesai)
+  - `resources/views/booking/create.blade.php`; form pemesanan interaktif (nama, tim, WhatsApp, opsi diskon pelajar, upload bukti transfer maks 5MB, persetujuan pembatalan) beserta ringkasan pesanan real-time.
+- [x] ✅ Task 6.4 - Halaman sukses booking + share `[Sedang]` (Selesai)
+  - `resources/views/booking/success.blade.php`; konfirmasi pesanan berhasil, rincian slot, batas waktu verifikasi, tautan bukti transfer, formulir pembatalan pesanan dengan denda 50%, serta tombol navigasi/share.
+- [x] ✅ Task 6.5 - Halaman riwayat/cek booking + filter/pencarian `[Sulit]` (Selesai)
+  - `resources/views/booking/lookup.blade.php`; halaman cek status pemesanan interaktif via kode booking atau nomor WhatsApp, beserta tampilan detail pesanan dan riwayat slot.
+- [x] ✅ Task 6.6 - Halaman dashboard harian admin `[Sulit]` (Selesai)
+  - `resources/views/admin/daily.blade.php`; ringkasan pendapatan harian, tingkat okupansi slot, pending verifikasi, pendapatan per kategori waktu, daftar slot, dan pesanan terkait.
+- [x] ✅ Task 6.7 - Halaman dashboard bulanan admin `[Sulit]` (Selesai)
+  - `resources/views/admin/monthly.blade.php`; metrik pendapatan bulanan, total jam tersewa, utilisasi lapangan, dan rincian pendapatan mingguan.
+- [x] ✅ Task 6.8 - Halaman verifikasi pembayaran `[Sedang]` (Selesai)
+  - `resources/views/admin/verification/index.blade.php`; daftar pesanan menunggu verifikasi, tombol setujui, modal tolak dengan alasan, serta pratinjau bukti transfer.
+- [x] ✅ Task 6.9 - Halaman kelola slot maintenance `[Sedang]` (Selesai)
+  - `resources/views/admin/slots/index.blade.php`; manajemen status slot per tanggal (set maintenance atau set tersedia kembali).
+- [x] ✅ Task 6.10 - Halaman pengaturan owner `[Sedang]` (Selesai)
+  - `resources/views/owner/settings/index.blade.php`; pengaturan kategori tarif, rekening bank, persentase denda pembatalan, dan batas waktu hold.
+- [x] ✅ Task 6.11 - Finalisasi halaman login/error `[Mudah]` (Selesai)
+  - `resources/views/auth/login.blade.php`; halaman login admin/owner dengan validasi, sanitasi, dan peringatan informatif untuk tamu/pelanggan.
+- [x] ✅ Task 6.12 - Responsive, aksesibilitas, status teks/ikon `[Sedang]` (Selesai)
+  - Pengecekan responsivitas layout, aksesibilitas ARIA labels, serta penggunaan badge teks & ikon pendamping status di seluruh halaman Bagian 6.
 
 ## 7. JavaScript & Realtime Features
 
