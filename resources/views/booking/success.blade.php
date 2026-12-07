@@ -80,7 +80,7 @@
                         @if($booking->payment_proof)
                             <div class="mb-4">
                                 <h6 class="fw-bold mb-2">Bukti Transfer:</h6>
-                                <a href="{{ asset('storage/' . $booking->payment_proof) }}" target="_blank" class="btn btn-outline-primary btn-sm">
+                                <a href="{{ route('admin.booking.proof', $booking->id) }}" target="_blank" class="btn btn-outline-primary btn-sm">
                                     <i class="bi bi-file-earmark-image me-1" aria-hidden="true"></i> Lihat Bukti Transfer (Gambar)
                                 </a>
                             </div>

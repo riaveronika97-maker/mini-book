@@ -66,15 +66,15 @@
                                             <div>
                                                 @if($slot->status === 'available')
                                                     <span class="badge bg-success mb-2 d-block">Tersedia</span>
-                                                    <a href="#" class="btn btn-sm btn-outline-success disabled" title="Booking form akan hadir di Task 4.2">
+                                                    <a href="{{ route('booking.create', ['slots' => [$slot->id]]) }}" class="btn btn-sm btn-outline-success">
                                                         Pilih
                                                     </a>
                                                 @elseif($slot->status === 'booked')
                                                     <span class="badge bg-danger mb-2 d-block">Terisi</span>
-                                                    <button class="btn btn-sm btn-secondary" disabled>Terisi</button>
+                                                    <button type="button" class="btn btn-sm btn-secondary" disabled>Terisi</button>
                                                 @else
                                                     <span class="badge bg-warning text-dark mb-2 d-block">Maintenance</span>
-                                                    <button class="btn btn-sm btn-secondary" disabled>Maintenance</button>
+                                                    <button type="button" class="btn btn-sm btn-secondary" disabled>Maintenance</button>
                                                 @endif
                                             </div>
                                         </div>
