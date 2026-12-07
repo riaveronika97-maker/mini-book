@@ -2,9 +2,9 @@
 
 **Proyek:** MiniBook  
 **Referensi:** `agent/prd.md`, `agent/design.md`, `agent/task-instruction.md`  
-**Terakhir diperbarui:** 27 November 2026
+**Terakhir diperbarui:** 07 Desember 2026
 
-**Progress keseluruhan: 68%**
+**Progress keseluruhan: 78%**
 
 ## Keputusan yang sudah dikunci
 
@@ -165,15 +165,24 @@
 
 ## 7. JavaScript & Realtime Features
 
-- [ ] Task 7.1 - Pemilihan slot, total harga, dan diskon pelajar `[Sulit]`
-- [ ] Task 7.2 - Date strip interaktif `[Mudah]`
-- [ ] Task 7.3 - Copy rekening + toast feedback `[Mudah]`
-- [ ] Task 7.4 - Preview dan validasi upload di client `[Sedang]`
-- [ ] Task 7.5 - Modal konfirmasi cancel/approve/reject `[Sedang]`
-- [ ] Task 7.6 - Polling pending booking + sound notification `[Sedang]`
-- [ ] Task 7.7 - Share booking via Web Share API/copy link `[Mudah]`
-- [ ] Task 7.8 - Chart.js laporan bulanan + fallback tabel `[Sedang]`
-- [ ] Task 7.9 - Validasi form Bootstrap + feedback inline `[Mudah]`
+- [x] ✅ Task 7.1 - Pemilihan slot, total harga, dan diskon pelajar `[Sulit]` (Selesai)
+  - `resources/views/booking/create.blade.php`, `resources/js/app.js`; implementasi kalkulasi real-time interaktif untuk pemilihan slot, total harga reguler vs diskon pelajar 20%, dan sinkronisasi checkbox pelajar.
+- [x] ✅ Task 7.2 - Date strip interaktif `[Mudah]` (Selesai)
+  - `resources/views/schedule/index.blade.php`, `resources/js/app.js`; date strip interaktif dengan navigasi tanggal mendatar, scroll otomatis, dan highlight tanggal aktif.
+- [x] ✅ Task 7.3 - Copy rekening + toast feedback `[Mudah]` (Selesai)
+  - `resources/views/booking/create.blade.php`, `resources/js/app.js`; tombol salin (copy) nomor rekening bank dengan trigger toast feedback interaktif `window.MiniBook.toast()`.
+- [x] ✅ Task 7.4 - Preview dan validasi upload di client `[Sedang]` (Selesai)
+  - `resources/views/booking/create.blade.php`, `resources/js/app.js`; validasi pratinjau file gambar bukti transfer di sisi klien (maks 5MB, format JPG/PNG) dengan peringatan instan jika tidak sesuai.
+- [x] ✅ Task 7.5 - Modal konfirmasi cancel/approve/reject `[Sedang]` (Selesai)
+  - `resources/views/admin/verification/index.blade.php`, `resources/views/booking/success.blade.php`, `resources/views/admin/slots/index.blade.php`; konfirmasi interaktif modal Bootstrap untuk aksi pembatalan, persetujuan, dan penolakan pesanan.
+- [x] ✅ Task 7.6 - Polling pending booking + sound notification `[Sedang]` (Selesai)
+  - `resources/views/layouts/dashboard.blade.php`, `resources/js/app.js`; polling berkala endpoint pending booking admin dengan indikator badge real-time dan notifikasi suara opsional.
+- [x] ✅ Task 7.7 - Share booking via Web Share API/copy link `[Mudah]` (Selesai)
+  - `resources/views/booking/success.blade.php`, `resources/js/app.js`; tombol berbagi detail booking menggunakan Web Share API native atau salin tautan (copy link) ke clipboard dengan toast feedback.
+- [x] ✅ Task 7.8 - Chart.js laporan bulanan + fallback tabel `[Sedang]` (Selesai)
+  - `resources/views/admin/monthly.blade.php`; grafik pendapatan bulanan interaktif menggunakan Chart.js beserta fallback tabel data untuk aksesibilitas/no-JS.
+- [x] ✅ Task 7.9 - Validasi form Bootstrap + feedback inline `[Mudah]` (Selesai)
+  - `resources/views/auth/login.blade.php`, `resources/views/booking/create.blade.php`, `resources/views/admin/verification/index.blade.php`; validasi form Bootstrap (HTML5 `needs-validation`, kelas `is-invalid`, feedback inline).
 
 ## 8. Additional Features (Sound Notification, Share, Toast, System Message, dll)
 
