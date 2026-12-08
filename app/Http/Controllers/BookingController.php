@@ -162,6 +162,22 @@ class BookingController extends Controller
     }
 
     /**
+     * Display payment proof image stored in the private disk for a booking.
+     */
+    public function showPaymentProof(string $code)
+    {
+        $booking = Booking::where('booking_code', $code)->firstOrFail();
+
+        if (empty($booking->payment_proof) || !Storage::disk('private')->exists($booking->payment_proof)) {
+            abort(404);
+        }
+
+        $fullPath = Storage::disk('private')->path($booking->payment_proof);
+
+        return response()->file($fullPath);
+    }
+
+    /**
      * Lookup booking by code or WhatsApp number.
      */
     public function lookup(Request $request)

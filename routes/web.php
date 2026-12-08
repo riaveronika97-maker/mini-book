@@ -30,6 +30,9 @@ Route::post('/booking', [BookingController::class, 'store'])
     ->middleware('throttle:10,1')
     ->name('booking.store');
 Route::get('/booking/success', [BookingController::class, 'success'])->name('booking.success');
+Route::get('/booking/{code}/proof', [BookingController::class, 'showPaymentProof'])
+    ->middleware('throttle:30,1')
+    ->name('booking.proof');
 Route::get('/cek-booking', [BookingController::class, 'lookup'])
     ->middleware('throttle:20,1')
     ->name('booking.lookup');

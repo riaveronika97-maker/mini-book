@@ -70,7 +70,7 @@
                                         <p class="mb-1 text-muted small">Total Pembayaran:</p>
                                         <p class="fw-bold text-success fs-5 mb-2">Rp {{ number_format($booking->total_amount, 0, ',', '.') }}</p>
                                         @if($booking->payment_proof)
-                                            <a href="{{ asset('storage/' . $booking->payment_proof) }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                            <a href="{{ route('booking.proof', ['code' => $booking->booking_code]) }}" target="_blank" class="btn btn-sm btn-outline-primary">
                                                 <i class="bi bi-file-earmark-image me-1" aria-hidden="true"></i> Lihat Bukti Transfer
                                             </a>
                                         @endif
