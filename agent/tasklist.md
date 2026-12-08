@@ -186,12 +186,12 @@
 
 ## 8. Additional Features (Sound Notification, Share, Toast, System Message, dll)
 
-- [ ] Task 8.1 - Sound notification untuk booking baru `[Sedang]`
-- [ ] Task 8.2 - Share booking `[Mudah]`
-- [ ] Task 8.3 - Toast global `[Mudah]`
-- [ ] Task 8.4 - Timeline status/system message `[Sedang]`
-- [ ] Task 8.5 - Empty state semua halaman `[Mudah]`
-- [ ] Task 8.6 - Halaman laporan print-friendly `[Sedang]`
+- [x] ✅ Task 8.1 - Sound notification untuk booking baru `[Sedang]` (Selesai)
+- [x] ✅ Task 8.2 - Share booking `[Mudah]` (Selesai)
+- [x] ✅ Task 8.3 - Toast global `[Mudah]` (Selesai)
+- [x] ✅ Task 8.4 - Timeline status/system message `[Sedang]` (Selesai)
+- [x] ✅ Task 8.5 - Empty state semua halaman `[Mudah]` (Selesai)
+- [x] ✅ Task 8.6 - Halaman laporan print-friendly `[Sedang]` (Selesai)
 
 ## 9. Cleanup Command & Scheduler
 
