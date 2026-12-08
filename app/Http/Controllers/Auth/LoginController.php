@@ -3,59 +3,56 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Validation\ValidationException;
-use Illuminate\View\View;
 
 class LoginController extends Controller
 {
-    /**
-     * Show the login form for administrators and owners.
-     */
-    public function showLoginForm(): View|RedirectResponse
+    public function showLoginForm()
     {
         if (Auth::check()) {
-            return redirect('/');
+            return $this->redirectByRole(Auth::user());
         }
 
         return view('auth.login');
     }
 
-    /**
-     * Authenticate an administrator or owner.
-     */
-    public function login(Request $request): RedirectResponse
+    public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email' => ['required', 'string', 'email'],
-            'password' => ['required', 'string'],
+            'email' => ['required', 'email'],
+            'password' => ['required'],
         ]);
 
-        if (! Auth::attempt($credentials, $request->boolean('remember'))) {
-            throw ValidationException::withMessages([
-                'email' => 'Email atau kata sandi tidak sesuai.',
-            ]);
+        if (Auth::attempt($credentials, $request->boolean('remember'))) {
+            $request->session()->regenerate();
+
+            return $this->redirectByRole(Auth::user());
         }
 
-        $request->session()->regenerate();
-
-        return redirect()
-            ->intended('/')
-            ->with('success', 'Selamat datang, '.Auth::user()->name.'.');
+        return back()->withErrors([
+            'email' => 'Email atau kata sandi tidak sesuai.',
+        ])->onlyInput('email');
     }
 
-    /**
-     * Log the current user out.
-     */
-    public function logout(Request $request): RedirectResponse
+    public function logout(Request $request)
     {
         Auth::logout();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/')->with('success', 'Anda telah keluar dari area pengelola.');
+        return redirect()->route('login');
+    }
+
+    protected function redirectByRole($user)
+    {
+        $role = strtolower((string) ($user->role ?? ''));
+
+        if (in_array($role, ['admin', 'owner'], true)) {
+            return redirect()->intended(route('admin.dashboard.daily'));
+        }
+
+        return redirect()->intended(route('home'));
     }
 }

@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\AdminReportController;
 use App\Http\Controllers\Admin\AdminPaymentProofController;
 use App\Http\Controllers\Owner\OwnerSettingController;
 use App\Http\Controllers\Api\BookingPollingController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -47,6 +48,17 @@ Route::post('/login', [LoginController::class, 'login'])
 Route::post('/logout', [LoginController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
+
+Route::get('/dashboard', function () {
+    $user = Auth::user();
+    $role = strtolower((string) ($user->role ?? ''));
+
+    if (in_array($role, ['admin', 'owner'], true)) {
+        return redirect()->route('admin.dashboard.daily');
+    }
+
+    return redirect()->route('home');
+})->middleware('auth')->name('dashboard');
 
 // Sensitive Admin & Owner Routes protected by role middleware (admin, owner)
 Route::middleware(['auth', 'role:admin,owner'])->group(function () {
