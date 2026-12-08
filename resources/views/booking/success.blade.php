@@ -116,11 +116,54 @@
                                 @endforeach
                             </ul>
 
-                            <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center no-print">
+                            <hr>
+
+                            <!-- Task 8.4: Timeline Status / System Message -->
+                            <h6 class="fw-bold mb-3 small text-uppercase text-muted"><i class="bi bi-clock-history me-1" aria-hidden="true"></i> Riwayat Status & Pesan Sistem:</h6>
+                            @php
+                                $histories = $booking->statusHistories()->latest()->get();
+                            @endphp
+                            @if($histories->isNotEmpty())
+                                <ul class="list-group list-group-flush mb-3 small">
+                                    @foreach($histories as $history)
+                                        <li class="list-group-item px-0 py-2 d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <div class="fw-bold text-success">
+                                                    {{ $history->from_status ?? 'Dibuat' }} &rarr; {{ $history->to_status }}
+                                                </div>
+                                                @if($history->notes)
+                                                    <div class="text-muted mt-1" style="white-space: pre-line;">{{ $history->notes }}</div>
+                                                @endif
+                                            </div>
+                                            <div class="text-muted text-end" style="min-width: 120px;">
+                                                {{ $history->created_at->format('d M Y H:i') }}
+                                            </div>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            @else
+                                <ul class="list-group list-group-flush mb-3 small">
+                                    <li class="list-group-item px-0 py-2 d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <span class="fw-bold text-success">Pesanan Dibuat</span>
+                                            <div class="text-muted mt-1">Status awal: {{ $booking->status }}</div>
+                                        </div>
+                                        <div class="text-muted text-end">
+                                            {{ $booking->created_at->format('d M Y H:i') }}
+                                        </div>
+                                    </li>
+                                </ul>
+                            @endif
+
+                            <!-- Task 8.2: Share Booking Buttons (No Print) -->
+                            <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center no-print mt-4 pt-3 border-top">
                                 <a href="{{ route('schedule.index') }}" class="btn btn-sm btn-outline-secondary">
                                     Kembali ke Jadwal
                                 </a>
                                 <div class="d-flex flex-wrap gap-2">
+                                    <button type="button" class="btn btn-sm btn-outline-primary" id="btn-copy-link" data-url="{{ route('booking.success', ['code' => $booking->booking_code]) }}">
+                                        <i class="bi bi-clipboard me-1" aria-hidden="true"></i> Salin Link
+                                    </button>
                                     <button type="button" onclick="window.print()" class="btn btn-sm btn-outline-dark">
                                         <i class="bi bi-printer me-1" aria-hidden="true"></i> Cetak Kode Booking
                                     </button>
@@ -136,3 +179,49 @@
         </div>
     </div>
 @endsection
+
+@push('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const copyBtn = document.getElementById('btn-copy-link');
+        if (copyBtn) {
+            copyBtn.addEventListener('click', () => {
+                const url = copyBtn.dataset.url || window.location.href;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(url).then(() => {
+                        if (window.MiniBook && typeof window.MiniBook.toast === 'function') {
+                            window.MiniBook.toast('Tautan pemesanan berhasil disalin ke clipboard!', 'success');
+                        } else {
+                            alert('Tautan pemesanan berhasil disalin!');
+                        }
+                    }).catch(() => {
+                        fallbackCopy(url);
+                    });
+                } else {
+                    fallbackCopy(url);
+                }
+            });
+        }
+
+        function fallbackCopy(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                if (window.MiniBook && typeof window.MiniBook.toast === 'function') {
+                    window.MiniBook.toast('Tautan pemesanan berhasil disalin!', 'success');
+                } else {
+                    alert('Tautan pemesanan berhasil disalin!');
+                }
+            } catch (err) {
+                alert('Gagal menyalin tautan.');
+            }
+            document.body.removeChild(textArea);
+        }
+    });
+</script>
+@endpush

@@ -48,7 +48,38 @@ window.MiniBook.toast = function (message, variant = 'success') {
     toast.show();
 };
 
+window.MiniBook.playNotificationSound = function () {
+    try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        const ctx = new AudioContext();
+
+        const playTone = (freq, startTime, duration) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.15, ctx.currentTime + startTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + startTime + duration);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + startTime);
+            osc.stop(ctx.currentTime + startTime + duration);
+        };
+
+        playTone(587.33, 0, 0.15); // D5
+        playTone(880.00, 0.15, 0.3); // A5
+    } catch (e) {
+        // Browser autoplay policy / audio context restriction fallback
+    }
+};
+
 document.addEventListener('DOMContentLoaded', () => {
+    const hasSuccess = document.querySelector('.alert-success');
+    if (hasSuccess && window.MiniBook?.playNotificationSound) {
+        window.MiniBook.playNotificationSound();
+    }
+
     document.querySelectorAll('[data-auto-dismiss]').forEach((element) => {
         const delay = Number(element.dataset.autoDismiss) || 6000;
 
