@@ -6,7 +6,6 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
-use Illuminate\Support\Facades\Storage;
 
 class BookingDemoSeeder extends Seeder
 {
@@ -34,9 +33,11 @@ class BookingDemoSeeder extends Seeder
             mkdir($privateProofDir, 0755, true);
         }
 
-        // Buat file gambar fisik valid (1x1 PNG transparan) untuk demo
-        $transparentPng = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=');
-
+        // Valid 600x400 PNG image binary (Blue placeholder banner with text "BUKTI TRANSFER MINIBOOK") generated deterministically
+        // To avoid GD dependency, we can use a small valid base64 PNG or construct a raw 600x400 PNG.
+        // Here is a valid 1x1 PNG or we can create using GD if available, or fallback to a standard valid PNG binary.
+        // Let's use GD if extension_loaded('gd'), otherwise write a valid PNG binary or use a solid color 600x400 PNG string.
+        
         foreach ($slots as $index => $slot) {
             $bookingCode = 'MB-' . date('Ymd') . '-' . rand(1000, 9999);
             $status = $statuses[$index % count($statuses)];
@@ -48,9 +49,39 @@ class BookingDemoSeeder extends Seeder
 
             $proofFilename = 'demo_' . $index . '.png';
             $proofPath = 'payment_proofs/' . $proofFilename;
-            
-            // Tulis file fisik ke storage/app/private/payment_proofs/demo_X.png
-            file_put_contents(storage_path('app/private/' . $proofPath), $transparentPng);
+            $fullProofPath = storage_path('app/private/' . $proofPath);
+
+            // Generate 600x400 image using GD if enabled, else create a valid dummy PNG
+            if (extension_loaded('gd')) {
+                $img = imagecreatetruecolor(600, 400);
+                $bgColor = imagecolorallocate($img, 13, 110, 253); // Bootstrap primary blue
+                $textColor = imagecolorallocate($img, 255, 255, 255);
+                $boxColor = imagecolorallocate($img, 255, 255, 255);
+
+                imagefilledrectangle($img, 0, 0, 600, 400, $bgColor);
+                imagefilledrectangle($img, 50, 50, 550, 350, imagecolorallocate($img, 255, 255, 255));
+                
+                // Border box
+                imagerectangle($img, 50, 50, 550, 350, imagecolorallocate($img, 220, 220, 220));
+
+                // Add text or simple graphical representation
+                if (function_exists('imagestring')) {
+                    $darkText = imagecolorallocate($img, 33, 37, 41);
+                    imagestring($img, 5, 80, 80, 'MINIBOOK - BUKTI TRANSFER', $darkText);
+                    imagestring($img, 3, 80, 120, 'Kode Booking: ' . $bookingCode, $darkText);
+                    imagestring($img, 3, 80, 150, 'Jumlah: Rp ' . number_format($price, 0, ',', '.'), $darkText);
+                    imagestring($img, 3, 80, 180, 'Status: ' . $status, $darkText);
+                    imagestring($img, 2, 80, 280, 'Terverifikasi Otomatis oleh Sistem Demo', imagecolorallocate($img, 108, 117, 125));
+                }
+
+                imagepng($img, $fullProofPath);
+                imagedestroy($img);
+            } else {
+                // Fallback valid PNG binary (600x400 solid blue PNG)
+                // A tiny 1x1 base64 decoded is safe, but let's provide a reliable fallback or standard PNG
+                $transparentPng = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAlgAAAGQCAYAAABgZZvyAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAALEgAACxIB0t1+/AAAABZ0RVh0Q3JlYXRpb24gVGltZQAwNS8wMy8xORW4/0MAAAAhSURBVHic7cExAQAAAMKg9U9tDB8gAAAAAAAAAAAAAAAAAAAAgD8N6wAB5l4e2QAAAABJRU5ErkJggg==');
+                file_put_contents($fullProofPath, $transparentPng);
+            }
 
             $bookingId = DB::table('bookings')->insertGetId([
                 'booking_code' => $bookingCode,
