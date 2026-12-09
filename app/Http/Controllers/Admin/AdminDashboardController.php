@@ -55,14 +55,25 @@ class AdminDashboardController extends Controller
             'Malam' => 0,
         ];
 
-        foreach ($dayBookings->where('status', 'Disetujui/Lunas') as $b) {
-            foreach ($b->bookingSlots as $bs) {
-                if ($bs->slot && $bs->slot->date === $date) {
-                    $catName = $bs->slot->tariffCategory->name ?? 'Reguler';
-                    if (isset($categoryRevenue[$catName])) {
-                        $categoryRevenue[$catName] += (float) $bs->price_snapshot;
-                    } else {
-                        $categoryRevenue[$catName] = (float) $bs->price_snapshot;
+        // Ensure category keys match tariff categories seeded
+        $tariffCategories = \App\Models\TariffCategory::all();
+        foreach ($tariffCategories as $cat) {
+            $categoryRevenue[$cat->name] = 0;
+        }
+
+        foreach ($slots as $slot) {
+            if ($slot->status === 'booked' && $slot->tariffCategory) {
+                // Find approved booking for this slot
+                foreach ($slot->bookings as $b) {
+                    if ($b->status === 'Disetujui/Lunas') {
+                        $catName = $slot->tariffCategory->name;
+                        // Find the price snapshot for this specific slot in booking
+                        $bsRecord = $b->bookingSlots->where('slot_id', $slot->id)->first();
+                        $amount = $bsRecord ? (float) $bsRecord->price_snapshot : (float) $b->total_amount;
+                        if (!isset($categoryRevenue[$catName])) {
+                            $categoryRevenue[$catName] = 0;
+                        }
+                        $categoryRevenue[$catName] += $amount;
                     }
                 }
             }
