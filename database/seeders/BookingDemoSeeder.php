@@ -36,6 +36,15 @@ class BookingDemoSeeder extends Seeder
             $tariff = DB::table('tariff_categories')->where('id', $slot->tariff_category_id)->first();
             $price = $isStudent ? ($tariff->student_price ?? 80000) : ($tariff->regular_price ?? 100000);
 
+            // Buat file fisik dummy gambar bukti transfer di disk private agar tidak 404 saat dites / demo
+            $proofPath = 'payment_proofs/demo_' . $index . '.png';
+            $privateProofDir = storage_path('app/private/payment_proofs');
+            if (!file_exists($privateProofDir)) {
+                mkdir($privateProofDir, 0755, true);
+            }
+            $transparentPng = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=');
+            file_put_contents(storage_path('app/private/' . $proofPath), $transparentPng);
+
             $bookingId = DB::table('bookings')->insertGetId([
                 'booking_code' => $bookingCode,
                 'customer_name' => $customerNames[$index % count($customerNames)],
@@ -44,7 +53,7 @@ class BookingDemoSeeder extends Seeder
                 'is_student' => $isStudent,
                 'total_amount' => $price,
                 'status' => $status,
-                'payment_proof' => 'payment_proofs/demo_' . $index . '.png',
+                'payment_proof' => $proofPath,
                 'admin_notes' => $status === 'Ditolak' ? 'Bukti transfer tidak valid/kurang jelas.' : null,
                 'expires_at' => Carbon::now()->addHours(24),
                 'created_at' => now(),

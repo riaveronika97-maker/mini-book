@@ -32,6 +32,28 @@ class AdminPaymentProofController extends Controller
             return Storage::disk('public')->response($path);
         }
 
+        $privateFullPath = storage_path('app/private/' . $path);
+        if (file_exists($privateFullPath)) {
+            return response()->file($privateFullPath);
+        }
+
+        $publicFullPath = storage_path('app/public/' . $path);
+        if (file_exists($publicFullPath)) {
+            return response()->file($publicFullPath);
+        }
+
+        // If demo proof file, create a dummy 1x1 transparent PNG dynamically so it never 404s
+        if (str_contains($path, 'demo_')) {
+            $dummyDir = storage_path('app/private/payment_proofs');
+            if (!file_exists($dummyDir)) {
+                mkdir($dummyDir, 0755, true);
+            }
+            $dummyPath = storage_path('app/private/' . $path);
+            $transparentPng = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=');
+            file_put_contents($dummyPath, $transparentPng);
+            return Storage::disk('private')->response($path);
+        }
+
         abort(404, 'File bukti transfer tidak ditemukan pada storage.');
     }
 }

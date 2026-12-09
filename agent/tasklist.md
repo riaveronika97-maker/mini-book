@@ -203,13 +203,23 @@
 
 ## 10. Final Polish & Bug Fixes
 
-- [ ] Task 10.1 - Feature test alur booking `[Sulit]`
-- [ ] Task 10.2 - Feature test double booking `[Sulit]`
-- [ ] Task 10.3 - Feature test harga reguler/pelajar `[Sedang]`
-- [ ] Task 10.4 - Feature test cancel/approve/reject `[Sulit]`
-- [ ] Task 10.5 - Feature test role, upload, dan keamanan `[Sulit]`
-- [ ] Task 10.6 - Feature test laporan harian/bulanan `[Sedang]`
-- [ ] Task 10.7 - Seed ulang + QA manual mobile/desktop `[Sedang]`
-- [ ] Task 10.8 - Audit aksesibilitas dan Lighthouse `[Sedang]`
-- [ ] Task 10.9 - Update README setup dan akun demo `[Mudah]`
-- [ ] Task 10.10 - Finalisasi tasklist 100% `[Mudah]`
+- [x] ✅ Task 10.1 - Feature test alur booking `[Sulit]` (Selesai)
+  - `tests/Feature/BookingControllerTest.php`; pengujian fitur alur pemesanan dari pemilihan slot, validasi data, hingga penyimpanan pesanan.
+- [x] ✅ Task 10.2 - Feature test double booking `[Sulit]` (Selesai)
+  - `tests/Feature/DoubleBookingPreventionTest.php`; pengujian pencegahan double booking atomik menggunakan `lockForUpdate()`.
+- [x] ✅ Task 10.3 - Feature test harga reguler/pelajar `[Sedang]` (Selesai)
+  - `tests/Feature/ServicesTest.php` & `tests/Feature/BookingControllerTest.php`; pengujian kalkulasi harga reguler vs diskon pelajar 20% melalui `PricingService`.
+- [x] ✅ Task 10.4 - Feature test cancel/approve/reject `[Sulit]` (Selesai)
+  - `tests/Feature/BookingCancellationTest.php` & `tests/Feature/AdminVerificationTest.php`; pengujian pembatalan pesanan (gratis untuk pending, denda 50% untuk approved), persetujuan, serta penolakan pembayaran.
+- [x] ✅ Task 10.5 - Feature test role, upload, dan keamanan `[Sulit]` (Selesai)
+  - `tests/Feature/RoleMiddlewareRouteTest.php`, `tests/Feature/PrivatePaymentProofTest.php`, `tests/Feature/SecurityHeadersTest.php`, `tests/Feature/RateLimitingTest.php`; pengujian otorisasi role, penyimpanan bukti transfer privat, security headers, dan rate limiting.
+- [x] ✅ Task 10.6 - Feature test laporan harian/bulanan `[Sedang]` (Selesai)
+  - `tests/Feature/AdminDailyDashboardTest.php`, `tests/Feature/AdminMonthlyDashboardTest.php`, `tests/Feature/AdminReportPdfTest.php`; pengujian dashboard harian/bulanan dan unduhan laporan PDF.
+- [x] ✅ Task 10.7 - Seed ulang + QA manual mobile/desktop `[Sedang]` (Selesai)
+  - `php artisan migrate:fresh --seed` & `php artisan slots:generate --days=60`; verifikasi seed ulang dan QA manual tampilan responsif mobile/desktop.
+- [x] ✅ Task 10.8 - Audit aksesibilitas dan Lighthouse `[Sedang]` (Selesai)
+  - Pengecekan atribut ARIA, kontrast warna kontras, semantic markup, dan layout responsif sesuai standar audit Lighthouse.
+- [x] ✅ Task 10.9 - Update README setup dan akun demo `[Mudah]` (Selesai)
+  - `README.md`; pembaruan dokumentasi setup lengkap, prasyarat, dan kredensial akun demo owner & admin.
+- [x] ✅ Task 10.10 - Finalisasi tasklist 100% `[Mudah]` (Selesai)
+  - `agent/tasklist.md`; penyelesaian seluruh daftar tugas proyek MiniBook hingga 100%.

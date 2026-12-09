@@ -57,7 +57,7 @@
                                 <td class="fw-bold">Rp {{ number_format($booking->total_amount, 0, ',', '.') }}</td>
                                 <td>
                                     @if($booking->payment_proof)
-                                        <a href="{{ asset('storage/' . $booking->payment_proof) }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                        <a href="{{ route('admin.booking.proof', $booking->id) }}" target="_blank" class="btn btn-sm btn-outline-primary">
                                             <i class="bi bi-image me-1" aria-hidden="true"></i> Lihat Bukti
                                         </a>
                                     @else
