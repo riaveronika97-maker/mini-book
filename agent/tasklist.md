@@ -195,11 +195,11 @@
 
 ## 9. Cleanup Command & Scheduler
 
-- [ ] Task 9.1 - Command `slots:generate` `[Sedang]`
-- [ ] Task 9.2 - Command `bookings:expire-pending` (24 jam) `[Sulit]`
-- [ ] Task 9.3 - Command cleanup bukti transfer yatim `[Sedang]`
-- [ ] Task 9.4 - Registrasi schedule di `app/Console/Kernel.php` `[Mudah]`
-- [ ] Task 9.5 - Dokumentasi cron/scheduler `[Mudah]`
+- [x] Task 9.1 - Command `slots:generate` `[Sedang]`
+- [x] Task 9.2 - Command `bookings:expire-pending` (24 jam) `[Sulit]`
+- [x] Task 9.3 - Command cleanup bukti transfer yatim `[Sedang]`
+- [x] Task 9.4 - Registrasi schedule di `app/Console/Kernel.php` `[Mudah]`
+- [x] Task 9.5 - Dokumentasi cron/scheduler `[Mudah]`
 
 ## 10. Final Polish & Bug Fixes
 

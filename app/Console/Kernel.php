@@ -15,7 +15,14 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        // $schedule->command('inspire')->hourly();
+        // Generate operational schedule slots daily at midnight (00:00)
+        $schedule->command('slots:generate --days=60')->dailyAt('00:00');
+
+        // Check and expire pending bookings that exceeded 24 hours every hour
+        $schedule->command('bookings:expire-pending')->hourly();
+
+        // Cleanup orphan or unlinked payment proofs weekly on Sunday at 02:00
+        $schedule->command('proofs:cleanup --days=7')->weeklyOn(0, '02:00');
     }
 
     /**

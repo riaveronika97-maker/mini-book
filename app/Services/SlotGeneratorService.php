@@ -16,6 +16,34 @@ class SlotGeneratorService
      */
     public function generate(int $days = 60): int
     {
+        // Ensure default tariff categories exist if database is empty
+        if (TariffCategory::count() === 0) {
+            TariffCategory::create([
+                'name' => 'Siang',
+                'slug' => 'siang',
+                'start_time' => '08:00',
+                'end_time' => '15:00',
+                'regular_price' => 100000.00,
+                'student_price' => 80000.00,
+            ]);
+            TariffCategory::create([
+                'name' => 'Sore',
+                'slug' => 'sore',
+                'start_time' => '15:00',
+                'end_time' => '18:00',
+                'regular_price' => 150000.00,
+                'student_price' => 120000.00,
+            ]);
+            TariffCategory::create([
+                'name' => 'Malam',
+                'slug' => 'malam',
+                'start_time' => '08:00',
+                'end_time' => '23:00',
+                'regular_price' => 200000.00,
+                'student_price' => 160000.00,
+            ]);
+        }
+
         $tariffs = TariffCategory::all();
         if ($tariffs->isEmpty()) {
             return 0;
@@ -34,13 +62,15 @@ class SlotGeneratorService
 
                 // Find matching tariff category based on start time
                 $matchedTariff = $tariffs->first(function ($t) use ($startTime) {
-                    return $startTime >= $t->start_time && $startTime < $t->end_time;
+                    $tStart = strlen($t->start_time) === 5 ? $t->start_time . ':00' : $t->start_time;
+                    $tEnd = strlen($t->end_time) === 5 ? $t->end_time . ':00' : $t->end_time;
+                    return $startTime >= $tStart && $startTime < $tEnd;
                 });
 
                 // Default to first tariff if not strictly matched
                 $tariffId = $matchedTariff ? $matchedTariff->id : $tariffs->first()->id;
 
-                Slot::firstOrCreate(
+                $slot = Slot::firstOrCreate(
                     [
                         'date' => $date,
                         'start_time' => $startTime,
@@ -52,7 +82,9 @@ class SlotGeneratorService
                     ]
                 );
 
-                $createdCount++;
+                if ($slot->wasRecentlyCreated) {
+                    $createdCount++;
+                }
             }
         }
 
