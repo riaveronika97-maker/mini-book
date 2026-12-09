@@ -36,7 +36,7 @@
             <div class="card mb-card h-100">
                 <div class="card-body p-4">
                     <span class="mb-kpi-label">Framework</span>
-                    <div class="mb-kpi-value mt-1">Laravel 9</div>
+                    <div class="mb-kpi-value mt-1">Minibook</div>
                     <p class="small text-muted mb-0">PHP 8.1 dengan Bootstrap 5.3.</p>
                 </div>
             </div>

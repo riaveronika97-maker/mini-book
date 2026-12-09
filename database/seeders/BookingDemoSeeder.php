@@ -6,6 +6,7 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Storage;
 
 class BookingDemoSeeder extends Seeder
 {
@@ -27,6 +28,15 @@ class BookingDemoSeeder extends Seeder
         $teamNames = ['Garuda FC', 'Pelangi United', 'Merdeka Boys', 'Nusantara Sparing', 'Borneo Kickers'];
         $customerNames = ['Budi Santoso', 'Andi Pratama', 'Rahmat Hidayat', 'Siti Rahma', 'Joko Widodo'];
 
+        // Pastikan direktori storage privat payment_proofs ada
+        $privateProofDir = storage_path('app/private/payment_proofs');
+        if (!file_exists($privateProofDir)) {
+            mkdir($privateProofDir, 0755, true);
+        }
+
+        // Buat file gambar fisik valid (1x1 PNG transparan) untuk demo
+        $transparentPng = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=');
+
         foreach ($slots as $index => $slot) {
             $bookingCode = 'MB-' . date('Ymd') . '-' . rand(1000, 9999);
             $status = $statuses[$index % count($statuses)];
@@ -36,13 +46,10 @@ class BookingDemoSeeder extends Seeder
             $tariff = DB::table('tariff_categories')->where('id', $slot->tariff_category_id)->first();
             $price = $isStudent ? ($tariff->student_price ?? 80000) : ($tariff->regular_price ?? 100000);
 
-            // Buat file fisik dummy gambar bukti transfer di disk private agar tidak 404 saat dites / demo
-            $proofPath = 'payment_proofs/demo_' . $index . '.png';
-            $privateProofDir = storage_path('app/private/payment_proofs');
-            if (!file_exists($privateProofDir)) {
-                mkdir($privateProofDir, 0755, true);
-            }
-            $transparentPng = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=');
+            $proofFilename = 'demo_' . $index . '.png';
+            $proofPath = 'payment_proofs/' . $proofFilename;
+            
+            // Tulis file fisik ke storage/app/private/payment_proofs/demo_X.png
             file_put_contents(storage_path('app/private/' . $proofPath), $transparentPng);
 
             $bookingId = DB::table('bookings')->insertGetId([
